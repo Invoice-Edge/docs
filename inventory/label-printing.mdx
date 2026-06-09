@@ -1,0 +1,68 @@
+---
+title: "Print ZPL Barcode and Shelf Labels from Invoice Edge"
+sidebarTitle: "Label Printing"
+description: "Print ZPL barcode and shelf labels to Zebra network printers from Invoice Edge. Configure your printer IP once in Settings and print from any device."
+---
+
+Invoice Edge prints barcode and shelf labels directly to Zebra network printers over your local network — no print driver, no middleware, no desktop software required. You configure your printer's IP address once in Settings, and from that point any device on the same network can trigger a print job: the dashboard, the mobile interface, a field task link, or a Datalogic Memor 12 handheld. Labels are sent as raw ZPL (Zebra Programming Language) over TCP, which means print jobs are fast, reliable, and require no additional configuration on the printer beyond enabling TCP printing.
+
+## Setting up your printer
+
+<Steps>
+  <Step title="Open printer settings">
+    Go to **Settings > Inventory** in the Invoice Edge dashboard.
+  </Step>
+  <Step title="Enter your printer details">
+    Find the **Label Printer** section and enter your Zebra printer's **IP address**. The port defaults to **9100** — this is the standard TCP printing port for Zebra printers and should not need to change unless your network uses a non-standard configuration.
+  </Step>
+  <Step title="Save and test">
+    Click **Save**. Use the **Print Test Label** button to send a test ZPL job to the printer and confirm the connection is working. A simple test label with your store name and the current date will print.
+  </Step>
+</Steps>
+
+<Note>
+  Your Zebra printer must be on the same local network as the devices you're printing from, and TCP printing (sometimes called "raw TCP" or "port 9100 printing") must be enabled in the printer's network settings. Consult your printer's documentation or your network administrator if the test label does not print.
+</Note>
+
+## Printing labels from the dashboard
+
+You can print a label for any product directly from the **Current Inventory** or **Products** pages:
+
+1. Find the product you want to label using the search bar or filters.
+2. Click the **label icon** (🏷) on the product row or in the product detail panel.
+3. Select the **label type**: barcode label or shelf label.
+4. Click **Print**. The ZPL job is sent to your configured printer immediately.
+
+You can also print labels in bulk by selecting multiple products in the inventory list and using the **Bulk Actions > Print Labels** option.
+
+## Printing from field tasks
+
+When a **Label Printing** field task is assigned to a staff member, they receive a magic link that opens the task on their device. The task interface shows the product details and a **Print** button that sends the ZPL label job directly to your configured printer.
+
+Staff can print labels from the field task link without accessing the main dashboard — no login required. This makes it straightforward to dispatch label printing work to floor staff without granting them full system access.
+
+If the label prints successfully, the task is automatically marked as complete and the staff member's points are awarded.
+
+## Printing from the Memor 12 handheld
+
+The **Datalogic Memor 12** handheld device has native label printing support in Invoice Edge. To print a label from the device:
+
+1. Scan the product's barcode using the Memor 12 scanner.
+2. The product detail screen opens automatically.
+3. Tap the **label icon** to select a label type and send the print job to your configured printer.
+
+For setup instructions — including pairing the Memor 12 with your Invoice Edge account and connecting it to your printer network — see the **Handheld Device** setup guide.
+
+## Label types
+
+| Label type | Contents | Best used for |
+|---|---|---|
+| **Barcode label** | Product name, barcode (Code 128 or QR), and price | Primary product identification; attaching to products, shelves, or shipping boxes |
+| **Shelf label** | Product name, price, and aisle/shelf location | Shelf edge identification; replacing missing or outdated shelf tags |
+| **Custom** | Configurable — add or remove any product fields | Specialty use cases such as lot numbers, weights, or promotional pricing |
+
+To configure the fields included in a custom label, go to **Settings > Inventory > Label Template**. You can drag fields into the template layout, adjust font sizes, and preview the label before saving.
+
+<Warning>
+  Custom label templates are applied globally to all custom label print jobs. If you need different custom templates for different product categories (for example, food vs. non-food), contact support to enable per-category label templates.
+</Warning>

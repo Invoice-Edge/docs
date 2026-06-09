@@ -1,0 +1,63 @@
+---
+title: "Sync Square POS Orders and Catalog with Invoice Edge"
+sidebarTitle: "Square"
+description: "Link your Square account to Invoice Edge for automatic order sync, catalog sync, customer import, and payment reconciliation across locations."
+---
+
+The Square integration connects your point-of-sale activity directly to Invoice Edge, eliminating the need to manually reconcile daily sales. Once connected, orders, catalog changes, customer records, and payments flow from Square into Invoice Edge automatically — giving you a complete picture of retail revenue alongside your accounts payable and inventory data.
+
+## What syncs from Square
+
+| Data | Details |
+|------|---------|
+| **Orders** | Synced with returns, payments, and refunds |
+| **Catalog** | Products and variants from your Square catalog |
+| **Customers** | Imported into the Invoice Edge CRM |
+| **Payments** | Reconciled against bills and AP records |
+
+## Connecting Square
+
+<Steps>
+  <Step title="Go to Settings > Integrations">
+    Open Invoice Edge and navigate to **Settings > Integrations** from the sidebar.
+  </Step>
+  <Step title="Click Connect next to Square">
+    Find the Square card and click **Connect**.
+  </Step>
+  <Step title="Authorize Invoice Edge in Square">
+    You'll be redirected to Square's login page. Sign in to your Square account and authorize Invoice Edge to access your data.
+  </Step>
+  <Step title="Select locations to sync">
+    After authorizing, choose which Square locations you want to sync with Invoice Edge. You can update this selection later from Settings > Integrations > Square.
+  </Step>
+</Steps>
+
+## Order sync
+
+Orders flow into Invoice Edge automatically via Square webhooks as soon as they are created or updated in Square. You can view all synced orders under **Orders** in the navigation. Invoice Edge tracks the full lifecycle of each order — including returns, partial payments, and refunds — so your records stay accurate without manual entry.
+
+Discrepancies between orders and payments are highlighted in reconciliation reports, making it easy to spot and resolve mismatches at the end of each period.
+
+<Note>
+  Order sync includes returns, refunds, and partial payments. Review the Reconciliation report under **Reports > Sales** for a full mismatch breakdown.
+</Note>
+
+## Catalog sync
+
+Product catalog changes you make in Square — new items, price updates, variant additions — are pushed to Invoice Edge automatically. This keeps your inventory and purchasing records aligned with what's actually for sale at your registers.
+
+You can also trigger a manual sync at any time by going to **Settings > Integrations > Square** and clicking **Sync Catalog Now**. This is useful after a bulk catalog update or when you want to verify that the latest changes have come through.
+
+## Webhooks
+
+Square sends real-time events to Invoice Edge at:
+
+```
+POST /v1/webhooks/square
+```
+
+Invoice Edge verifies the webhook signature automatically using your Square application credentials. No additional configuration is needed on your end — the endpoint is registered and secured as part of the OAuth connection flow.
+
+## Disconnecting Square
+
+If you need to disconnect your Square account, go to **Settings > Integrations**, click the Square card, and click **Disconnect**. Historical data — including previously synced orders, customers, and payments — is preserved in Invoice Edge. New sync stops immediately and no further webhook events will be processed.

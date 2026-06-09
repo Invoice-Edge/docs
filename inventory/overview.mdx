@@ -1,0 +1,51 @@
+---
+title: "Inventory Management Overview — Invoice Edge Guide"
+sidebarTitle: "Overview"
+description: "Track stock across bins, shelves, and locations in Invoice Edge — with count sessions, transfers, lot tracking, and automated low-stock alerts."
+---
+
+Invoice Edge gives you a unified view of your stock across every location, bin, and shelf in your operation. Whether you run a single retail floor or multiple warehouses, the Inventory module lets you track quantities in real time, enforce unit-of-measure consistency, manage lot numbers, and act on low-stock alerts before shelves go bare. Every inventory action — from a count session to a stock transfer — is logged with a full audit trail so your team always knows what moved, when, and why.
+
+<CardGroup cols={2}>
+  <Card title="Counting" href="/inventory/counting" icon="clipboard-list">
+    Run count sessions by location or bin, submit for approval, and review variance reports.
+  </Card>
+  <Card title="Transfers" href="/inventory/transfers" icon="arrow-right-arrow-left">
+    Request, fulfill, and receive stock transfers between locations or bins.
+  </Card>
+  <Card title="Field Tasks" href="/inventory/field-tasks" icon="list-check">
+    Assign categorization, price checks, data fixes, and label printing tasks to your team.
+  </Card>
+  <Card title="Label Printing" href="/inventory/label-printing" icon="tag">
+    Print ZPL barcode and shelf labels directly to Zebra network printers.
+  </Card>
+</CardGroup>
+
+## Key capabilities
+
+- **Multi-location inventory** — maintain separate stock levels for every physical location and sync them in real time across your organization.
+- **Bin routing** — each location supports multiple bins (shelf, backroom, receiving, etc.) with configurable routing policies for sales, receipts, and external sync.
+- **Shelf location tracking** — tag products with aisle and shelf positions so staff and systems can find stock instantly.
+- **Lot number management** — assign and track lot numbers at the product-variation level for traceability and recall readiness.
+- **UOM standardization** — enforce a canonical unit of measure per product variation so quantities stay consistent across purchases, sales, and counts.
+- **Count sessions** — run structured inventory counts with a draft → submit → approval workflow and built-in variance reporting.
+- **Stock transfer requests** — move inventory between locations or bins using a request → fulfill → receive workflow with full visibility at every step.
+- **Low-stock alerts** — automatically flag products that fall below your reorder threshold and surface them in the dashboard and field task queue.
+
+## Inventory dashboard
+
+Go to **Current Inventory** in the main navigation to see live stock levels across all your locations. The table shows on-hand quantity, bin assignments, lot numbers, and UOM for every product variation.
+
+Use the filter bar to narrow by **category**, **bin**, or **location** — useful when you're auditing a specific part of the warehouse or checking a single store's stock. The **global search** field at the top of the page lets you jump straight to any product by name, SKU, or barcode without scrolling through the full list.
+
+Click any product row to open its inventory detail panel, where you can view movement history, pending transfers, open count sessions, and lot-level breakdowns.
+
+## Units of measure (UOM)
+
+Each product variation in Invoice Edge has a single canonical unit of measure — for example, *each*, *case*, or *kg*. Invoice Edge enforces UOM consistency across all inventory operations: you cannot count in cases and transfer in eaches for the same variation without an explicit conversion configured.
+
+To view or change the UOM for a product variation, go to **Products**, open the product, and select the **Variations** tab. The UOM field is shown alongside the SKU and barcode for each variation. Changes to UOM take effect on new transactions only and do not retroactively alter historical records.
+
+<Note>
+  Changing a variation's UOM after inventory transactions have been recorded may cause discrepancies in historical reports. Contact support before changing UOM on active products.
+</Note>

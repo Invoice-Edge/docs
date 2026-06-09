@@ -1,0 +1,58 @@
+---
+title: "Connect Your Bank Accounts with Plaid for Reconciliation"
+sidebarTitle: "Plaid"
+description: "Link your bank accounts via Plaid to import transactions, reconcile against bills and payments, and manage bank feeds in Invoice Edge."
+---
+
+The Plaid integration brings your bank activity into Invoice Edge so you can reconcile real transactions against your accounts payable and receivable records in one place. Instead of downloading bank statements and matching them manually, Invoice Edge imports your transactions automatically and presents them alongside the bills and payments they correspond to — making period close faster and more accurate.
+
+## What Plaid enables
+
+- **Automatic bank transaction import** — transactions are pulled from your connected accounts and added to your bank feed continuously, without manual exports.
+- **Bank feed reconciliation** — imported transactions are matched against AP and AR records so you can confirm what's been paid and what's outstanding.
+- **Period close reporting** — reconciled transaction data feeds into your period close workflow, giving you a clean, auditable record at the end of each accounting period.
+- **Reconciled vs. unreconciled views** — Invoice Edge separates matched and unmatched transactions so you can focus on resolving discrepancies quickly.
+
+## Connecting a bank account
+
+<Steps>
+  <Step title="Go to Settings > Integrations">
+    Open Invoice Edge and navigate to **Settings > Integrations** from the sidebar.
+  </Step>
+  <Step title="Click Connect next to Plaid">
+    Find the Plaid card and click **Connect**.
+  </Step>
+  <Step title="Search for your bank">
+    The Plaid interface will open. Search for your financial institution by name.
+  </Step>
+  <Step title="Sign in and authorize access">
+    Enter your bank login credentials in the Plaid interface. Invoice Edge never sees your login information — it's handled entirely by Plaid's secure connection layer.
+  </Step>
+  <Step title="Select accounts to import">
+    Choose which accounts (checking, savings, credit) you want to import into Invoice Edge. You can connect additional accounts later by repeating this process.
+  </Step>
+</Steps>
+
+## Bank feed
+
+Once connected, imported transactions appear in **Accounting > Bank Feed**. Each transaction shows the date, amount, description, and current match status. To match a transaction to a bill or payment, click **Match** next to it and select the corresponding record from the list.
+
+Matched transactions are marked as reconciled and linked to the underlying bill or payment for full traceability. You can unmatch a transaction at any time if a correction is needed.
+
+## Reconciliation
+
+Invoice Edge tracks matched and unmatched transactions across all connected accounts. Go to **Accounting > Bank Reconciliation** to see the reconciliation status for each account, including:
+
+- Opening and closing balances
+- Total matched and unmatched transaction amounts
+- Variance between your bank balance and your GL balance
+
+Use the reconciliation view to investigate and resolve discrepancies before closing a period.
+
+## Disconnecting Plaid
+
+To disconnect a bank account, go to **Settings > Integrations**, click **Plaid**, and click **Disconnect** next to the account you want to remove. Existing imported transactions are preserved in your bank feed and reconciliation history — disconnecting only stops new transactions from being imported.
+
+<Note>
+  Plaid bank data is refreshed automatically on a recurring schedule. If a connection expires — for example, because your bank requires periodic re-authentication — you'll receive an in-app notification with a prompt to reconnect.
+</Note>

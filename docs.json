@@ -1,0 +1,122 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "Invoice Edge",
+  "theme": "almond",
+  "colors": {
+    "primary": "#040404"
+  },
+  "logo": {
+    "light": "https://media.brand.dev/1fbc906d-3786-4f6a-b3f6-e61ba3508d6f.png",
+    "dark": "https://media.brand.dev/1fbc906d-3786-4f6a-b3f6-e61ba3508d6f.png"
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Get Started",
+      "href": "/quickstart"
+    }
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Bills & AP",
+            "pages": [
+              "bills/overview",
+              "bills/uploading-bills",
+              "bills/bill-copilot",
+              "bills/approvals-payments",
+              "bills/returns-credits"
+            ]
+          },
+          {
+            "group": "Vendors",
+            "pages": [
+              "vendors/overview",
+              "vendors/vendor-catalog",
+              "vendors/purchase-orders",
+              "vendors/vendor-portal"
+            ]
+          },
+          {
+            "group": "Inventory",
+            "pages": [
+              "inventory/overview",
+              "inventory/counting",
+              "inventory/transfers",
+              "inventory/field-tasks",
+              "inventory/label-printing"
+            ]
+          },
+          {
+            "group": "Point of Sale",
+            "pages": [
+              "pos/overview",
+              "pos/registers",
+              "pos/concierge-kiosk",
+              "pos/handheld-device"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/square",
+              "integrations/ramp",
+              "integrations/plaid",
+              "integrations/google-drive"
+            ]
+          },
+          {
+            "group": "Settings & Admin",
+            "pages": [
+              "settings/company",
+              "settings/team-permissions",
+              "settings/accounting",
+              "settings/devices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication",
+              "api-reference/errors"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/bills",
+              "api-reference/vendors",
+              "api-reference/inventory",
+              "api-reference/purchase-orders",
+              "api-reference/orders",
+              "api-reference/customers",
+              "api-reference/webhooks"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+---
+title: "Invoice Edge Quickstart: From Signup to First Bill"
+sidebarTitle: "Quickstart"
+description: "Create your Invoice Edge account, connect your integrations, and process your first vendor bill from upload to approval in a few simple steps."
+---
+
+This guide walks you through everything you need to go from a blank account to a fully connected Invoice Edge workspace. By the end, you'll have your company profile configured, at least one integration live, and your first vendor bill uploaded, extracted, and approved — ready to post to your general ledger.
+
+<Steps>
+  <Step title="Sign up">
+    Go to the [Invoice Edge dashboard](https://app.invoiceedge.com) and click **Get Started**. Enter your name, work email address, and a password, then click **Create Account**. Invoice Edge will send a verification email to the address you provided — open it and click **Verify Email** to activate your account. Once verified, you'll land directly in your new workspace.
+  </Step>
+  <Step title="Set up your company">
+    In the left navigation, go to **Settings > General**. Fill in your **Company Name**, **Business Address**, and **Business Type** (for example, Retail, Wholesale, or Food & Beverage). These details appear on purchase orders and remittance documents sent to your vendors, so make sure they match your legal business information. Click **Save** when you're done.
+  </Step>
+  <Step title="Connect an integration">
+    Go to **Settings > Integrations**. Invoice Edge supports four core integrations — connect whichever ones apply to your business:
+
+    - **Square** — syncs your Square product catalog and pulls POS sales into Invoice Edge so every transaction automatically updates inventory counts and posts to your ledger.
+    - **Ramp** — links your Ramp account so you can approve and pay vendor bills directly from Invoice Edge without switching tools.
+    - **Plaid** — connects your business bank accounts so Invoice Edge can pull live transaction data and reconcile incoming payments against open bills.
+    - **Google Drive** — watches a Drive folder you specify and automatically imports new invoice files into Invoice Edge for AI extraction.
+
+    Click **Connect** next to the integration you want to set up first and follow the OAuth prompts to authorize access. You can add more integrations at any time.
+  </Step>
+  <Step title="Upload your first bill">
+    Click **Bills** in the left navigation, then click **Upload** in the top-right corner. Drag and drop a PDF invoice into the upload area, or click **Browse** to select a file from your computer. Once the file is uploaded, **Bill Copilot AI** will scan the document and automatically extract the vendor name, invoice number, due date, line items, and totals. This usually takes less than ten seconds.
+  </Step>
+  <Step title="Review and approve">
+    Invoice Edge opens the extracted bill for your review. Check that the vendor, amounts, and line items look correct — if anything needs adjusting, click any field to edit it inline. When everything looks good, click **Approve** to post the bill to your general ledger. If you have Ramp connected, you'll also see a **Pay with Ramp** button to initiate payment immediately.
+  </Step>
+</Steps>
+
+<Note>
+  You can also use the Invoice Edge API to automate bill ingestion — for example, to push bills from your own systems without manual uploads. See the [API Reference](/api-reference) to get started.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Bills & AP Overview" icon="file-invoice-dollar" href="/bills/overview">
+    Learn how to manage vendors, set up approval workflows, and reconcile payments at scale.
+  </Card>
+  <Card title="Authentication" icon="key" href="/authentication">
+    Generate API tokens and learn how to authenticate requests to the Invoice Edge API.
+  </Card>
+</CardGroup>

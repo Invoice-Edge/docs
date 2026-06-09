@@ -1,0 +1,96 @@
+---
+title: "Invoice Edge API Error Codes and HTTP Status Reference"
+sidebarTitle: "Errors"
+description: "Invoice Edge API returns structured JSON errors with a code, message, and HTTP status. Use this reference to handle errors in your integration."
+---
+
+When a request to the Invoice Edge API cannot be completed successfully, the API returns a structured JSON error body alongside an appropriate HTTP status code. Every error response follows the same shape, making it straightforward to write consistent error-handling logic regardless of which endpoint you're calling. This page covers the response format, all HTTP status codes the API uses, the full list of machine-readable error codes, and a practical code example for handling errors in JavaScript.
+
+## Error Response Format
+
+All error responses return a JSON object with three fields:
+
+```json
+{
+  "error": "validation_error",
+  "message": "vendor_id is required",
+  "code": "MISSING_FIELD"
+}
+```
+
+| Field | Type | Description |
+|---|---|---|
+| `error` | string | A short, human-readable error category (e.g. `"validation_error"`, `"not_found"`) |
+| `message` | string | A descriptive message explaining what went wrong, suitable for logging or display |
+| `code` | string | A machine-readable constant you can use in conditional logic (see **Common Error Codes** below) |
+
+## HTTP Status Codes
+
+Invoice Edge uses standard HTTP status codes to indicate the outcome of every request.
+
+| Status | Meaning |
+|---|---|
+| `200` | Success — the request completed and the response body contains the result |
+| `201` | Resource created — a new resource was created; the response body contains it |
+| `400` | Bad request — the request was malformed or contained invalid input |
+| `401` | Unauthorized — the `Authorization` header is missing or the token is invalid |
+| `403` | Forbidden — the token is valid but lacks permission to perform this operation |
+| `404` | Not found — the requested resource does not exist or is not accessible to your account |
+| `409` | Conflict — the request conflicts with existing data (e.g. duplicate resource) |
+| `422` | Unprocessable — the request was well-formed but failed business logic validation |
+| `429` | Rate limit exceeded — too many requests; check the `Retry-After` header |
+| `500` | Server error — an unexpected error occurred on Invoice Edge's side |
+
+<Note>
+  If you receive a `500` error repeatedly for the same request, contact Invoice Edge support with the request details and timestamp. Server errors are logged automatically, but your report helps us prioritize.
+</Note>
+
+## Common Error Codes
+
+The `code` field in the error response body is a stable, uppercase constant you can match against in your code. The set of possible values is:
+
+| Code | HTTP Status | Description |
+|---|---|---|
+| `MISSING_FIELD` | 400 / 422 | A required field was not included in the request body or form data |
+| `INVALID_FORMAT` | 400 | A field value was provided but in an unrecognized or invalid format (e.g. a malformed date or non-PDF file) |
+| `DUPLICATE_RESOURCE` | 409 | The request would create a resource that already exists (e.g. a vendor with the same name and email) |
+| `INSUFFICIENT_PERMISSIONS` | 403 | The authenticated token does not have the role or scope required to perform the action |
+| `RESOURCE_NOT_FOUND` | 404 | The specified resource ID does not exist or belongs to a different account |
+| `RATE_LIMIT_EXCEEDED` | 429 | Your account has exceeded its allowed request rate; wait for the duration in `Retry-After` |
+
+## Handling Errors in Code
+
+The example below shows a robust pattern for calling the Invoice Edge API in JavaScript. It checks whether the response was successful, parses the error body if not, and surfaces the human-readable message:
+
+```js
+const res = await fetch('https://api.invoiceedge.com/v1/bills', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ vendor_id: 'ven_abc' })
+});
+
+if (!res.ok) {
+  const err = await res.json();
+
+  // err.code is a stable constant you can match against
+  if (err.code === 'MISSING_FIELD') {
+    console.error('Required field missing:', err.message);
+    // e.g. "file is required"
+  } else if (err.code === 'RATE_LIMIT_EXCEEDED') {
+    const retryAfter = res.headers.get('Retry-After');
+    console.warn(`Rate limited. Retry after ${retryAfter} seconds.`);
+  } else {
+    console.error(`API error [${res.status}] ${err.code}: ${err.message}`);
+  }
+} else {
+  const bill = await res.json();
+  console.log('Bill created:', bill.id);
+}
+```
+
+<Tip>
+  Match on `err.code` rather than `err.message` in your control flow. The `message` field is intended for humans and may change in future API versions. The `code` constants are stable.
+</Tip>

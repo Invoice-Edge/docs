@@ -1,0 +1,89 @@
+---
+title: "Create and Track Vendor Purchase Orders — Invoice Edge"
+sidebarTitle: "Purchase Orders"
+description: "Create purchase orders from your vendor catalog, track status from draft to received, and match delivered goods against vendor bills automatically."
+---
+
+Purchase orders in Invoice Edge give you a structured, auditable way to request goods from your suppliers and track them all the way from initial draft to received at your location. Because POs are built directly from a vendor's catalog, product names, SKUs, and unit prices populate automatically — reducing data entry and eliminating the pricing mismatches that slow down bill approval. When the vendor's invoice arrives, Invoice Edge links it to the original PO so your AP team can verify quantities and amounts in one place.
+
+## Creating a purchase order
+
+<Steps>
+  <Step title="Navigate to the vendor's purchase orders">
+    Go to **Vendors → Directory**, click the vendor you want to order from, then select the **Purchase Orders** tab.
+  </Step>
+  <Step title="Open a new PO">
+    Click **New PO** in the top-right corner. A blank purchase order form opens with the vendor's details pre-filled.
+  </Step>
+  <Step title="Add products from the vendor catalog">
+    Click **Add Items** and search or browse the vendor's catalog. Select the products you want to order — unit prices load automatically from the catalog.
+  </Step>
+  <Step title="Set quantities and delivery details">
+    Enter the quantity for each line item, then set an **expected delivery date**. You can also add a reference number or internal note for your team.
+  </Step>
+  <Step title="Save or submit the PO">
+    Click **Save as Draft** to keep editing later, or **Submit** to send the PO to the vendor and advance its status through the approval workflow.
+  </Step>
+</Steps>
+
+## PO lifecycle
+
+Every purchase order moves through a defined lifecycle. You can update the status manually from the PO detail page, or — when the vendor uses the portal — they can advance it themselves.
+
+| Status | What it means |
+|---|---|
+| **Draft** | The PO is being built and has not been sent to the vendor. You can still add, remove, or edit line items. |
+| **Pending** | The PO has been submitted and is awaiting internal approval before being sent to the vendor. |
+| **Approved** | The PO has been approved internally and is ready to be sent to the vendor. |
+| **Ordered** | The PO has been sent to the vendor. The order is confirmed and being prepared for shipment. |
+| **Shipped** | The vendor has confirmed the order has been dispatched. You can record a tracking number or expected arrival update. |
+| **Delivered** | Goods have arrived at your location and are pending formal receipt into inventory. |
+| **Received** | Goods have been formally received and counted. Invoice Edge uses this status to trigger bill-matching and update inventory levels. |
+| **Cancelled** | The PO was cancelled at any point before receipt. Cancelled orders are retained for your records. |
+
+<Note>
+  You can filter the purchase orders list by status using the tabs at the top of the Purchase Orders page. Use the **Draft** tab to catch any POs that were started but never submitted.
+</Note>
+
+## PDF export
+
+Purchase orders can be exported as branded PDFs to send to vendors directly or store for your records.
+
+Before exporting, make sure your **company logo** and **business address** are configured in **Settings → General**. These details appear in the header of every exported PO. Once configured, open any PO and click **Export PDF** to download a formatted copy.
+
+<Tip>
+  If you send POs by email, use the **Send to Vendor** button instead of exporting manually. Invoice Edge attaches the PDF automatically and logs the send event on the PO's activity timeline.
+</Tip>
+
+## Bill matching
+
+When a bill arrives for a purchase order, Invoice Edge attempts to match them automatically based on the vendor, line items, and amounts. If a match is found, the bill and PO are linked and shown side by side so you can verify quantities and prices before approving payment.
+
+If a bill isn't linked automatically:
+
+1. Open the bill from **Accounts Payable → Bills**.
+2. Click **Match to PO** in the bill detail panel.
+3. Search for the PO by number or date and select it.
+4. Invoice Edge highlights any discrepancies between the billed amounts and the original PO so you can investigate before approving.
+
+<Warning>
+  Approving a bill that has quantity or price discrepancies compared to its matched PO will flag the transaction for your AP manager's review. Resolve discrepancies first to keep your approval workflow moving smoothly.
+</Warning>
+
+## Reorder suggestions
+
+Invoice Edge tracks the **reorder quantity** threshold set on each product and monitors live inventory levels. When stock for a product falls below its threshold, Invoice Edge generates a reorder suggestion and surfaces it in two places:
+
+- The **Reorder Suggestions** panel on the Vendors dashboard.
+- A notification in the activity feed for the relevant vendor.
+
+From a suggestion, you can click **Create PO** to open a pre-populated draft purchase order for the affected items — quantities are set to the product's defined reorder amount so you can review and submit with minimal effort.
+
+<CardGroup cols={2}>
+  <Card title="Bills Overview" icon="receipt" href="/bills/overview">
+    Learn how to review, approve, and pay vendor bills in Invoice Edge.
+  </Card>
+  <Card title="Inventory Overview" icon="boxes-stacking" href="/inventory/overview">
+    Understand how purchase order deliveries update your inventory levels automatically.
+  </Card>
+</CardGroup>

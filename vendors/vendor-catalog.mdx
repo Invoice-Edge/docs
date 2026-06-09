@@ -1,0 +1,77 @@
+---
+title: "Upload and Sync Vendor Product Catalogs in Invoice Edge"
+sidebarTitle: "Vendor Catalog"
+description: "Import vendor price lists and product catalogs into Invoice Edge. Unmatched items are flagged for manual review and linked to your master product catalog."
+---
+
+Keeping vendor price lists in sync with your own product catalog is one of the fastest ways to reduce pricing errors and speed up purchase order creation. Invoice Edge lets each vendor have their own catalog — uploaded as a CSV or Excel file — which is then automatically matched against your master product catalog. Items that can't be matched are flagged for your review so nothing slips through the cracks. Once a catalog is loaded, creating a purchase order is as simple as picking items from a pre-populated list rather than typing SKUs by hand.
+
+## Uploading a catalog
+
+<Steps>
+  <Step title="Open the vendor's catalog tab">
+    Go to **Vendors → Directory**, click the vendor you want to update, then select the **Catalogs** tab on their profile page.
+  </Step>
+  <Step title="Start the upload">
+    Click **Upload Catalog** in the top-right corner of the Catalogs tab.
+  </Step>
+  <Step title="Select your file">
+    Choose a **CSV** or **Excel (.xlsx)** file from your computer. The file should include at minimum a product name or SKU column and a unit price column. Download the template from the upload dialog if you need a reference format.
+  </Step>
+  <Step title="Review the processing summary">
+    Invoice Edge processes the file and displays a summary showing how many items were processed, created, updated, and flagged as unmatched. The catalog is now live and ready to use in purchase orders.
+  </Step>
+</Steps>
+
+<Tip>
+  If your vendor sends price lists with custom column headers, use the **column mapping** screen that appears after you select the file to match their headers to Invoice Edge fields before processing begins.
+</Tip>
+
+## What the summary shows
+
+After processing, Invoice Edge displays a results card for the upload. Each card reports four counts:
+
+| Field | What it means |
+|---|---|
+| **Processed** | Total number of line items read from the file. |
+| **Created** | New items added to the vendor's catalog for the first time. |
+| **Updated** | Existing catalog items whose price, description, or unit of measure changed. |
+| **Unmatched** | Items in the vendor's file that could not be linked to any product in your master catalog. |
+
+An unmatched item does not block the rest of the catalog from being usable — all matched items are immediately available for purchase orders while you work through the unmatched ones at your own pace.
+
+## Reviewing unmatched items
+
+When a vendor has unmatched catalog items, a badge showing the count appears on their card in the Vendors directory and at the top of their profile.
+
+<Steps>
+  <Step title="Open the unmatched items list">
+    On the vendor's profile page, click **Review Unmatched** (visible whenever the unmatched count is greater than zero).
+  </Step>
+  <Step title="Map or skip each item">
+    For each flagged item you have two options:
+    - **Map to product** — search your product catalog and select the matching product. Invoice Edge will link the vendor's item to that product going forward.
+    - **Skip** — dismiss the item if it's not something you stock or intend to order. You can revisit skipped items at any time from the Unmatched Items filter.
+  </Step>
+  <Step title="Save your mappings">
+    Click **Save Mappings**. Mapped items move into the active catalog and become available for purchase orders immediately.
+  </Step>
+</Steps>
+
+<Note>
+  Manually mapped items are remembered across future catalog uploads. If the vendor sends a new file with the same SKU or product name, Invoice Edge applies your saved mapping automatically rather than flagging the item again.
+</Note>
+
+## Automatic sync
+
+When your Invoice Edge account is connected to **Square**, vendor catalog data syncs automatically whenever product information changes in either system. This means price updates from your vendor flow into Invoice Edge without requiring a manual re-upload.
+
+You can also trigger a sync at any time:
+
+1. Go to **Vendors → [Vendor] → Catalogs**.
+2. Click **Sync Now** next to the catalog you want to refresh.
+3. The sync runs in the background — a status indicator shows when it completes.
+
+<Warning>
+  Automatic sync only applies to vendors whose catalogs were imported through a connected integration. Catalogs uploaded manually via CSV or Excel must be re-uploaded when the vendor sends an updated price list.
+</Warning>

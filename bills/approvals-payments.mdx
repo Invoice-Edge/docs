@@ -1,0 +1,96 @@
+---
+title: "Bill Approvals and Payment Processing | Invoice Edge"
+sidebarTitle: "Approvals & Payments"
+description: "Set up bill approval workflows, approve bills for general ledger posting, and send approved bills to Ramp for automated payment processing."
+---
+
+Before a bill can be paid, it must pass through Invoice Edge's approval workflow — a checkpoint that ensures every vendor invoice is reviewed by the right person before it posts to your general ledger. Once approved, bills can be sent to Ramp with a single click, where your existing AP payment process takes over. This combination of structured approval and automated payment keeps your AP team in control while eliminating the manual handoffs that slow down invoice processing.
+
+## Bill approval workflow
+
+When a bill is ready for review, it moves into `in_review` status. This can happen automatically after Bill Copilot finishes extracting data, or manually when a team member clicks **Submit for Review** on an open bill.
+
+Only team members with the `bills:approve` permission can approve or reject a bill. You can assign this permission from **Settings > Team > [Member] > Permissions**. Reviewers receive an email notification when a bill is waiting for their sign-off.
+
+### Approving a bill from the dashboard
+
+<Steps>
+  <Step title="Open the bill">
+    Navigate to **Bills** and click the bill you want to review. Bills in `in_review` status are shown with a blue badge in the list view.
+  </Step>
+  <Step title="Review the extracted data and line items">
+    Check the vendor name, invoice number, bill date, due date, and total amount against the original PDF, which is shown in the right panel. Scroll through the line items and verify quantities and unit prices. If anything is incorrect, click the field to edit it inline.
+  </Step>
+  <Step title="Approve the bill">
+    Click the **Approve** button at the top of the bill. The bill status changes to `approved` and the invoice is immediately posted to your general ledger. You'll see a confirmation toast with the GL entry reference number.
+  </Step>
+</Steps>
+
+If a bill has errors that need to be corrected before approval, click **Send Back** instead. The bill returns to `opened` status and the team member who submitted it is notified by email with any notes you've added.
+
+<Warning>
+  Approving a bill posts it to the general ledger immediately. If you approve a bill in error, contact your account administrator to reverse the GL entry — this cannot be undone from the bill detail page.
+</Warning>
+
+## Paying via Ramp
+
+After a bill is approved, you can send it to Ramp to initiate payment through your connected AP account. Invoice Edge creates a draft bill in Ramp on your behalf and keeps the payment status in sync so you always know where each bill stands.
+
+To send a bill to Ramp, open the approved bill and click **Send to Ramp**. Invoice Edge transfers the vendor details, amount, and due date to Ramp and updates the bill record with the Ramp bill ID.
+
+Once in Ramp, the payment moves through the following statuses:
+
+| Status | Meaning |
+|---|---|
+| **Draft** | The bill has been created in Ramp and is awaiting submission by your Ramp AP team. |
+| **Submitted** | Your Ramp AP team has submitted the bill for payment. |
+| **Approved by Ramp** | Ramp has approved the payment and it is scheduled for disbursement. |
+| **Paid** | Payment has been sent to the vendor. Invoice Edge updates the bill status to `paid` automatically. |
+
+Invoice Edge polls Ramp for status updates every 15 minutes. You can also manually refresh the status by clicking **Sync with Ramp** on the bill detail page.
+
+<Note>
+  The Ramp integration must be connected before you can send bills for payment. Go to **Settings > Integrations > Ramp** and follow the prompts to authorize Invoice Edge to create and read bills in your Ramp account.
+</Note>
+
+## Recurring bills
+
+For vendors you pay on a regular schedule — monthly software subscriptions, weekly produce orders, quarterly service retainers — you can set up a recurring bill in Invoice Edge so the system generates each bill automatically on the right date.
+
+To create a recurring bill, go to **Bills > Recurring** and click **New Recurring Bill**. You'll configure the vendor, amount, line items, and recurrence schedule (daily, weekly, monthly, or custom). Each generated bill follows the normal approval workflow before it can be paid, so your team still reviews every invoice before money goes out.
+
+Recurring bills can be paused, edited, or deleted from the **Bills > Recurring** tab at any time without affecting previously generated bills.
+
+## API: Approve a bill
+
+You can approve bills programmatically by sending a `PATCH` request to `/v1/bills/:id` with `status` set to `approved`. This is useful for automated workflows where bills pass an external validation step before being approved in Invoice Edge.
+
+<CodeGroup>
+```bash cURL
+curl -X PATCH https://api.invoiceedge.com/v1/bills/bill_7xKq29mNpLd \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"status": "approved"}'
+```
+</CodeGroup>
+
+**Example response**
+
+```json
+{
+  "id": "bill_7xKq29mNpLd",
+  "status": "approved",
+  "vendor_id": "ven_abc123",
+  "total_amount": 4250.00,
+  "approved_at": "2024-11-14T19:45:22Z",
+  "approved_by": "user_3mPqRtW9sLx"
+}
+```
+
+<Warning>
+  Approving a bill via the API posts it to the general ledger in the same way as approving from the dashboard. Ensure your integration validates bill data before calling this endpoint.
+</Warning>
+
+<ParamField body="status" type="string" required>
+  Set to `approved` to approve the bill and post it to the GL. Valid transition targets from `in_review` are `approved` or `opened` (to send the bill back for correction).
+</ParamField>

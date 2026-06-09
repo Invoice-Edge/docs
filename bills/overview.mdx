@@ -1,0 +1,52 @@
+---
+title: "Invoice Edge Bills: Accounts Payable Management Guide"
+sidebarTitle: "Overview"
+description: "Manage vendor bills end-to-end: upload PDFs, extract data with AI, route through approvals, post to the general ledger, and track returns."
+---
+
+The Bills module is Invoice Edge's central hub for managing every vendor invoice that flows through your business. From the moment a PDF lands in your inbox to the day a payment clears in Ramp, Invoice Edge tracks the full lifecycle of each bill — automatically extracting data with Bill Copilot, routing bills through your approval workflow, posting approved invoices to the general ledger, and recording vendor returns with AP credit offsets. Whether you're processing a handful of bills a week or hundreds a day, the Bills module gives your AP team a single place to stay in control.
+
+## Bill lifecycle
+
+Every bill in Invoice Edge moves through a defined set of statuses from creation to payment. Understanding these statuses helps you know exactly where a bill stands at any point in time.
+
+| Status | Meaning |
+|---|---|
+| `new` | The bill has been uploaded or submitted via API but has not yet been opened by a team member. |
+| `opened` | A team member has opened the bill and it is being reviewed or edited. |
+| `in_review` | The bill has been submitted for approval and is awaiting sign-off from an authorized reviewer. |
+| `approved` | An authorized reviewer has approved the bill. It is posted to the general ledger and eligible for payment. |
+| `paid` | Payment has been sent to the vendor, either through Ramp or recorded manually. |
+
+Bills flow in one direction by default — from `new` through to `paid` — but a reviewer can send a bill back to `opened` if corrections are needed before approval.
+
+## Explore the Bills module
+
+<CardGroup cols={2}>
+  <Card title="Uploading Bills" icon="upload" href="/bills/uploading-bills">
+    Upload PDFs from your desktop, import directly from Google Drive, or submit bills programmatically via the Invoice Edge API.
+  </Card>
+  <Card title="Bill Copilot" icon="sparkles" href="/bills/bill-copilot">
+    Let Invoice Edge's AI assistant extract vendor details, line items, totals, and fees from any PDF — with confidence scores for every field.
+  </Card>
+  <Card title="Approvals & Payments" icon="circle-check" href="/bills/approvals-payments">
+    Configure approval workflows, approve bills for posting to the GL, and send approved bills to Ramp for automated payment.
+  </Card>
+  <Card title="Returns & Credits" icon="arrow-rotate-left" href="/bills/returns-credits">
+    Initiate vendor returns from any bill line item, track return status, and apply AP credits when the vendor acknowledges the return.
+  </Card>
+</CardGroup>
+
+## Key capabilities
+
+**AI-powered data extraction** — Bill Copilot reads every uploaded PDF and automatically populates vendor name, invoice number, bill date, due date, line items, taxes, fees, and totals. You review and confirm rather than typing from scratch.
+
+**Multi-page PDF support** — Invoice Edge handles multi-page vendor invoices natively. Bill Copilot groups pages by invoice and skips cover pages or filler pages so you always see a clean, complete bill.
+
+**Duplicate detection** — If you upload a bill that shares a vendor and invoice number with one already in the system, Invoice Edge flags it immediately. The duplicate is placed in review rather than silently blocked, giving you the chance to reconcile or discard it.
+
+**Line item matching to vendor catalog** — Line items extracted from a bill are automatically matched against your vendor's product catalog in Invoice Edge. Mismatches are highlighted so you can catch pricing discrepancies before approving payment.
+
+**Return management** — You can initiate a vendor return directly from any bill line item, track whether goods have been physically returned, and record credit receipts — all without leaving Invoice Edge.
+
+**Ramp integration** — Approved bills can be sent to Ramp with one click, creating a draft bill payment in your Ramp account and keeping AP status in sync between the two platforms.

@@ -1,0 +1,102 @@
+---
+title: "Uploading and Importing Vendor Bills into Invoice Edge"
+sidebarTitle: "Uploading Bills"
+description: "Upload PDF bills manually, import from Google Drive, or submit via API. Invoice Edge automatically extracts vendor, amounts, and line items."
+---
+
+Getting bills into Invoice Edge is the first step in your AP workflow, and there are three ways to do it: uploading PDFs directly from your dashboard, importing from a connected Google Drive folder, or submitting bills programmatically via the API. No matter which method you use, Bill Copilot processes each bill automatically — extracting vendor information, line items, totals, and fees so your team can move straight to review and approval instead of manual data entry.
+
+## Upload from the dashboard
+
+Uploading a bill from the Invoice Edge dashboard is the quickest way to get a single invoice into the system. Once uploaded, Bill Copilot begins processing the PDF immediately.
+
+<Steps>
+  <Step title="Open the Bills module">
+    Click **Bills** in the left navigation bar. You'll land on the Bills list view, which shows all bills across every status.
+  </Step>
+  <Step title="Start the upload">
+    Click the **Upload Bill** button in the top-right corner of the Bills list view. A file picker modal opens.
+  </Step>
+  <Step title="Select your file">
+    Drag and drop your PDF onto the upload area, or click **Browse files** to select a file from your computer. You can upload a single PDF per session from this modal.
+  </Step>
+  <Step title="Bill Copilot processes the PDF">
+    Invoice Edge sends the file to Bill Copilot for automatic extraction. Within a few seconds, the bill opens with vendor, line items, totals, and fees pre-populated. Fields with lower confidence are highlighted for your review.
+  </Step>
+</Steps>
+
+## Import from Google Drive
+
+If your vendors send invoices to a shared Google Drive folder, you can connect Drive to Invoice Edge and have bills imported automatically — no manual uploading required.
+
+To set up the integration, go to **Settings > Integrations** and click **Connect** next to Google Drive. You'll be prompted to authorize Invoice Edge to access your Drive and select one or more folders to watch. Once connected, Invoice Edge imports bills on a scheduled basis (every hour by default) and can also respond to Drive webhook events for near-real-time ingestion.
+
+Each imported file is treated the same as a manually uploaded file — Bill Copilot processes it automatically and places the resulting bill in `new` status. If you want to pause imports from a folder, return to **Settings > Integrations > Google Drive** and toggle the folder off.
+
+<Note>
+  Invoice Edge only imports files that have not been previously imported. Files are deduplicated by Drive file ID, so renaming a file in Drive will not cause it to be imported a second time.
+</Note>
+
+## Submit via API
+
+For high-volume AP workflows or integrations with your own systems, you can submit bills directly to the Invoice Edge API using a `multipart/form-data` POST request.
+
+Send the PDF file along with a `vendor_id` to associate the bill with the correct vendor record. The API processes the file asynchronously through Bill Copilot and returns the new bill object immediately with a `new` status.
+
+<CodeGroup>
+```bash cURL
+curl -X POST https://api.invoiceedge.com/v1/bills \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "file=@invoice.pdf" \
+  -F "vendor_id=ven_abc123"
+```
+</CodeGroup>
+
+**Example response**
+
+```json
+{
+  "id": "bill_7xKq29mNpLd",
+  "status": "new",
+  "vendor_id": "ven_abc123",
+  "total_amount": 4250.00,
+  "currency": "USD",
+  "created_at": "2024-11-14T18:32:05Z"
+}
+```
+
+<ResponseField name="id" type="string">
+  Unique identifier for the bill. Use this ID in subsequent API calls to retrieve, update, or delete the bill.
+</ResponseField>
+<ResponseField name="status" type="string">
+  The initial status of a newly created bill. Always `new` on creation.
+</ResponseField>
+<ResponseField name="vendor_id" type="string">
+  The ID of the vendor this bill is associated with, as provided in the request.
+</ResponseField>
+<ResponseField name="total_amount" type="number">
+  The total bill amount extracted by Bill Copilot from the uploaded PDF. Verify this against the original invoice before approving.
+</ResponseField>
+<ResponseField name="created_at" type="string">
+  ISO 8601 timestamp indicating when the bill was created in Invoice Edge.
+</ResponseField>
+
+## Supported file types
+
+| Format | Notes |
+|---|---|
+| **PDF** (recommended) | All PDF versions are supported, including scanned PDFs. Bill Copilot performs OCR on scanned documents automatically. |
+| **JPG / JPEG** | Single-page image invoices. Multi-page invoices should be combined into a single PDF before uploading. |
+| **PNG** | Single-page image invoices. Same guidance as JPG applies. |
+
+For best extraction accuracy, upload native (digitally generated) PDFs when available. Scanned PDFs and images work well, but very low resolution scans (under 150 DPI) may result in lower confidence scores on extracted fields.
+
+## Duplicate detection
+
+Invoice Edge checks every incoming bill — regardless of upload method — against existing bills in your account. If a bill with the same vendor and invoice number already exists, Invoice Edge flags the new submission as a potential duplicate and places it in `in_review` status rather than blocking it outright.
+
+<Note>
+  Duplicate bills are not automatically discarded. You'll receive an in-app notification and can compare the two bills side by side before deciding whether to keep, merge, or delete the duplicate.
+</Note>
+
+This behavior protects against accidental double payments while still giving your AP team full visibility and control over every submission.

@@ -1,0 +1,50 @@
+---
+title: "Import Bills Automatically from Google Drive Folders"
+sidebarTitle: "Google Drive"
+description: "Connect Google Drive to Invoice Edge to automatically import PDF invoices. Bills are processed by Bill Copilot as soon as they appear in your Drive folder."
+---
+
+The Google Drive integration lets you turn a Drive folder into an automatic invoice intake channel. When your team drops PDF invoices into the connected folder, Invoice Edge picks them up within minutes and hands them to Bill Copilot for extraction and processing — no manual upload required. This is especially useful for teams that receive invoices by email and already save them to a shared Drive folder as part of their existing workflow.
+
+## How it works
+
+You connect a specific Google Drive folder to Invoice Edge. Invoice Edge monitors that folder via Google Drive webhooks and imports any new PDF files automatically. Each imported file is passed to Bill Copilot, which extracts vendor name, amount, due date, line items, and other relevant fields. The resulting bill appears in your Bills list ready for your review and approval — the same as any bill entered manually or received by email.
+
+Only PDF files are imported. Other file types in the folder are ignored.
+
+## Connecting Google Drive
+
+<Steps>
+  <Step title="Go to Settings > Integrations">
+    Open Invoice Edge and navigate to **Settings > Integrations** from the sidebar.
+  </Step>
+  <Step title="Click Connect next to Google Drive">
+    Find the Google Drive card and click **Connect**.
+  </Step>
+  <Step title="Sign in and grant access">
+    You'll be redirected to Google's sign-in and authorization screen. Sign in to the Google account that owns or has access to the folder you want to use, and grant Invoice Edge permission to read your Drive files.
+  </Step>
+  <Step title="Select the folder to watch">
+    After authorizing, choose the folder Invoice Edge should monitor for new PDFs. You can change this folder later from **Settings > Integrations > Google Drive**.
+  </Step>
+</Steps>
+
+## Automatic import
+
+Once the folder is connected, Invoice Edge monitors it continuously via Google Drive webhooks. New PDFs added to the folder are imported into Invoice Edge within minutes of being uploaded. You don't need to take any action — the import and Bill Copilot processing happen automatically.
+
+If a PDF is deleted from Google Drive after it has already been imported, the bill in Invoice Edge is not affected.
+
+## Manual sync
+
+If you need to import files immediately without waiting for the next automatic sync, go to **Settings > Integrations > Google Drive** and click **Sync Now**. This triggers an immediate scan of the connected folder and imports any files that haven't been processed yet.
+
+## Reviewing imported bills
+
+Imported bills appear in the **Bills** list with the source label **Google Drive**, making it easy to identify where each bill came from. Bill Copilot processes them automatically and populates the vendor, amount, due date, and line item fields based on the PDF content.
+
+Review each imported bill to confirm the extracted details are accurate, then approve as usual. If Bill Copilot couldn't confidently extract a field, it will flag it for your attention so nothing slips through unreviewed.
+
+<Tip>
+  Create a dedicated Google Drive folder named **Invoices** and share it with your accounts payable team. This gives everyone a single place to drop invoices and ensures all bills are captured automatically without relying on individual team members to upload them manually.
+</Tip>

@@ -1,0 +1,66 @@
+---
+title: "Set Up the Invoice Edge Concierge Price-Check Kiosk"
+sidebarTitle: "Concierge Kiosk"
+description: "The Concierge kiosk runs on a Zebra CC600 wall-mounted device. Shoppers scan a barcode to see price, SNAP/EBT eligibility, allergens, and aisle location."
+---
+
+The Concierge kiosk gives your shoppers a self-service way to look up product details anywhere on the sales floor — no staff member required. Mounted on a wall or endcap, the kiosk presents a clean scanning interface that any customer can use. When they scan a barcode, Invoice Edge returns all the product information your team has on file, from price and unit of measure to allergen warnings and SNAP/EBT eligibility, in seconds. Setting up the kiosk requires a one-time admin provisioning step; after that, the device runs unattended and needs no further login.
+
+## What customers see
+
+When a shopper scans a product barcode at the Concierge kiosk, the screen displays:
+
+- **Product name** — the full item name as it appears in your Invoice Edge catalog
+- **Price** — the current shelf price for the item
+- **Unit of measure** — for example, per lb, per oz, or per each
+- **SNAP/EBT eligibility** — whether the item qualifies for Supplemental Nutrition Assistance Program benefits
+- **WIC eligibility** — whether the item is approved for WIC purchases
+- **Allergen information** — any allergens flagged on the product record
+- **Aisle and section location** — where in your store the item can be found
+
+All of this information is pulled live from your Invoice Edge product catalog, so price changes and eligibility updates are reflected on the kiosk immediately after you save them.
+
+## Hardware requirements
+
+The Concierge kiosk runs on the **Zebra CC600**, a wall-mounted Android device designed for customer-facing kiosk deployments. The CC600 runs the Invoice Edge Concierge app as the Android home launcher with screen pinning enabled, which locks the device to the kiosk interface and prevents customers from navigating elsewhere on the device.
+
+No additional hardware peripherals are required — the CC600's integrated barcode scanner handles all product lookups.
+
+## Provisioning the kiosk
+
+Provisioning a new Concierge kiosk takes a few minutes and only needs to be done once per device.
+
+<Steps>
+  <Step title="Get the Concierge APK">
+    Contact Invoice Edge support to receive the latest Concierge APK for the Zebra CC600.
+  </Step>
+  <Step title="Install the APK on the device">
+    Install the APK on your Zebra CC600 using **Zebra StageNow** or **Zebra Enterprise Home Screen**. Either tool lets you push the app and configure it as the default launcher without touching the device manually.
+  </Step>
+  <Step title="Sign in once to provision">
+    Open the Concierge app on the device and sign in with your Invoice Edge admin credentials. This single sign-in step provisions the device and registers it in your Invoice Edge account under **Settings > Devices**.
+  </Step>
+  <Step title="Device token is issued automatically">
+    After the admin signs in, Invoice Edge exchanges the admin session for a 365-day device token scoped to your store location. The device switches into kiosk mode automatically — no further login is required, and the kiosk is immediately ready for customer use.
+  </Step>
+</Steps>
+
+## Device management
+
+Every provisioned Concierge kiosk appears in **Settings > Devices** alongside your other POS hardware. From the device list you can:
+
+- View the **connection health** of each kiosk
+- See the **last-seen timestamp** to confirm the kiosk is checking in regularly
+- Identify kiosks that may have gone offline or lost their network connection
+
+If a kiosk's device token approaches its 365-day expiry, contact Invoice Edge support to reissue it before the token lapses to avoid any interruption to the customer experience.
+
+## Exiting kiosk mode
+
+The Concierge app runs in a locked kiosk mode that prevents customers from accessing other Android functions. When a staff member needs to exit kiosk mode — for example, to update the app or troubleshoot the device — they can do so by performing a **long-press in the top-left corner of the screen**. The device will prompt for a PIN before releasing the lock.
+
+Keep this PIN accessible to your store managers but treat it as you would any other access credential. Sharing it broadly defeats the purpose of kiosk lockdown.
+
+<Note>
+  The Concierge kiosk uses `POST /v1/pos/auth/exchange` during provisioning to obtain its device token, and `POST /v1/pos/concierge/price-check` for every barcode lookup. Price-check lookups are performed anonymously — no customer identity data is collected or stored during a scan session.
+</Note>

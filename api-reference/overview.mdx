@@ -1,0 +1,92 @@
+---
+title: "Invoice Edge REST API — Developer Overview and Guide"
+sidebarTitle: "Overview"
+description: "The Invoice Edge REST API lets you automate bill ingestion, manage vendors and inventory, query orders, and trigger integrations programmatically."
+---
+
+The Invoice Edge REST API gives you programmatic access to every core feature of the platform — from uploading vendor bills and managing purchase orders to querying synced Square sales data and adjusting inventory across locations. Whether you're building a custom automation, integrating with an ERP, or syncing data into a reporting pipeline, the API provides a consistent, resource-oriented interface to power it all.
+
+## Base URL
+
+All API requests are made to the following base URL:
+
+```
+https://api.invoiceedge.com
+```
+
+Every endpoint is versioned under a path prefix (see **Versioning** below). A complete request URL looks like:
+
+```
+https://api.invoiceedge.com/v1/bills
+```
+
+## Versioning
+
+All endpoints are served under the `/v1/` path prefix. Invoice Edge uses semantic versioning for its API. Non-breaking changes — such as new optional fields in responses or new optional request parameters — are added to the current version without notice. Breaking changes, such as removing fields or altering the meaning of existing parameters, will result in a new version prefix (e.g. `/v2/`). You will receive advance notice before any version is deprecated.
+
+## Authentication
+
+Every request to the Invoice Edge API must include a valid API token in the `Authorization` header using the Bearer scheme:
+
+```
+Authorization: Bearer YOUR_TOKEN
+```
+
+You can generate and revoke tokens from **Settings → Developer** in the Invoice Edge dashboard, or programmatically via the `/v1/tokens` endpoints. See the [Authentication](/api-reference/authentication) page for full details.
+
+## Request Format
+
+- **GET requests** — pass filter and pagination parameters as URL query parameters.
+- **POST and PATCH requests** — pass a JSON body with a `Content-Type: application/json` header.
+- **File uploads** (e.g. bill PDFs) — use `multipart/form-data` encoding instead of JSON.
+
+```http
+Content-Type: application/json         # for JSON requests
+Content-Type: multipart/form-data      # for file uploads
+```
+
+## Response Format
+
+All responses are returned as JSON. Successful operations return a `2xx` HTTP status code. The response body contains the created or retrieved resource, or a `data` array for list endpoints.
+
+Error responses always include a structured body with three fields:
+
+```json
+{
+  "error": "validation_error",
+  "message": "vendor_id is required",
+  "code": "MISSING_FIELD"
+}
+```
+
+See the [Errors](/api-reference/errors) page for the full list of error codes and HTTP status meanings.
+
+## Rate Limits
+
+Rate limits are enforced per account. If your integration exceeds the allowed number of requests in a given time window, the API will return an HTTP `429 Too Many Requests` response. The response includes a `Retry-After` header indicating how many seconds to wait before retrying:
+
+```http
+HTTP/1.1 429 Too Many Requests
+Retry-After: 10
+```
+
+<Tip>
+  To stay within rate limits, implement exponential backoff in your retry logic and use cursor-based pagination rather than making repeated filtered requests.
+</Tip>
+
+## Explore the API
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key" href="/api-reference/authentication">
+    Learn how to generate and use API tokens, including programmatic token management.
+  </Card>
+  <Card title="Errors" icon="triangle-exclamation" href="/api-reference/errors">
+    Understand error response shapes, HTTP status codes, and how to handle failures gracefully.
+  </Card>
+  <Card title="Bills API" icon="file-invoice" href="/api-reference/bills">
+    Upload, retrieve, update, and approve vendor bills. Bill Copilot AI extracts line items automatically.
+  </Card>
+  <Card title="Vendors API" icon="building" href="/api-reference/vendors">
+    Create and manage vendor records, payment terms, and AP account assignments.
+  </Card>
+</CardGroup>

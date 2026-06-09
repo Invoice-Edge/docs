@@ -1,0 +1,64 @@
+---
+title: "Manage Team Members and Permissions in Invoice Edge"
+sidebarTitle: "Team & Permissions"
+description: "Invite team members, assign roles, and configure granular permissions so each person has access to the areas they need in Invoice Edge."
+---
+
+Invoice Edge gives you full control over who can see and do what in your account. Every team member is assigned a role that defines their baseline access, and you can layer on granular permissions for employees who need specific capabilities beyond their role's defaults. This makes it possible to give a warehouse associate the ability to count inventory without exposing them to financial data, or to let a bookkeeper view and approve bills without granting full admin access.
+
+## Roles
+
+| Role | Access level |
+|------|-------------|
+| **Owner** | Full access to all features, settings, billing, and account management. Can manage other Owners. |
+| **Admin** | Access to all features except billing management and Owner-level account settings. |
+| **Employee** | Access only to the specific permissions explicitly assigned to them. |
+
+## Inviting team members
+
+<Steps>
+  <Step title="Go to Settings > People">
+    Open Invoice Edge and navigate to **Settings > People** from the sidebar.
+  </Step>
+  <Step title="Click Invite Member">
+    Click the **Invite Member** button in the top right of the People page.
+  </Step>
+  <Step title="Enter email and select role">
+    Enter the team member's email address and select their role — **Owner**, **Admin**, or **Employee**.
+  </Step>
+  <Step title="Send the invite">
+    Click **Send Invite**. The team member will receive an email with a link to set up their account and join your Invoice Edge organization.
+  </Step>
+</Steps>
+
+## Granular permissions
+
+For employees, you can assign specific permissions that control exactly which parts of Invoice Edge they can access and what actions they can take. Permissions are configured at the individual level, on top of the Employee base role.
+
+Go to **Settings > People > [Employee] > Permissions** to configure permissions for a specific team member. Available permissions include:
+
+| Permission | What it allows |
+|-----------|---------------|
+| `bills:view` | View bills and bill details |
+| `bills:approve` | Approve bills for payment |
+| `bills:pay` | Submit bills for payment or send to Ramp |
+| `inventory:count` | Perform inventory counts and submit count results |
+| `inventory:update` | Edit inventory quantities and product details |
+
+Additional permissions are available for reporting, vendor management, and POS operations. The full list is visible in the Permissions configuration panel.
+
+## Restricting access
+
+When a team member doesn't have permission to perform an action, Invoice Edge guides them gracefully rather than showing an error. Buttons for restricted actions are disabled, and restricted pages display an access notice. If they need access, they can request it from their manager or an Admin directly.
+
+This means employees are never blocked by a confusing error — the interface clearly shows what they can and can't do based on their current permissions.
+
+## Removing a team member
+
+To remove a team member from your account, go to **Settings > People**, find the employee in the list, click the **⋯** menu next to their name, and select **Remove**. Their access is revoked immediately — they will be signed out of Invoice Edge and won't be able to sign back in.
+
+All data created by the removed team member (bills, notes, inventory counts) is preserved.
+
+<Warning>
+  Only Owners can change another Owner's role or remove them from the account. Admins cannot modify Owner-level accounts.
+</Warning>

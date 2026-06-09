@@ -1,0 +1,83 @@
+---
+title: "Pay and Track Vendor Bills Automatically with Ramp"
+sidebarTitle: "Ramp"
+description: "Connect Ramp to Invoice Edge to sync vendors, submit approved bills for payment, and track bill status from draft to paid — all from one place."
+---
+
+The Ramp integration turns Invoice Edge into a complete AP payment workflow. Once connected, you can submit approved vendor bills directly to Ramp for payment without leaving Invoice Edge. Vendor records stay in sync across both platforms, invoice PDFs are attached automatically, and payment status updates flow back in real time — so your books reflect what's actually been paid.
+
+## What the Ramp integration does
+
+- **Vendor sync** — vendor records are synced from Invoice Edge to Ramp, keeping payment details and contact information consistent across both platforms.
+- **Bill submission** — approved bills in Invoice Edge can be sent to Ramp as draft bills with a single click, including the original invoice PDF as an attachment.
+- **Payment status tracking** — as bills move through Ramp's approval and payment workflow, their status is reflected in real time inside Invoice Edge.
+- **Invoice PDF attachment** — the source invoice PDF is automatically attached to the corresponding Ramp bill so your finance team has full documentation at every stage.
+
+## Connecting Ramp
+
+<Steps>
+  <Step title="Go to Settings > Integrations">
+    Open Invoice Edge and navigate to **Settings > Integrations** from the sidebar.
+  </Step>
+  <Step title="Click Connect next to Ramp">
+    Find the Ramp card and click **Connect**.
+  </Step>
+  <Step title="Authorize Invoice Edge in Ramp">
+    You'll be redirected to Ramp's OAuth flow. Sign in to your Ramp account and authorize Invoice Edge to access your Ramp organization.
+  </Step>
+  <Step title="Configure accounting sync settings">
+    After authorizing, review and save your accounting sync preferences to complete setup.
+  </Step>
+</Steps>
+
+## Submitting a bill to Ramp
+
+Once a bill is approved in Invoice Edge, you can send it to Ramp for payment in a few steps.
+
+<Steps>
+  <Step title="Open an approved bill">
+    Navigate to **Bills** and open any bill with an **Approved** status.
+  </Step>
+  <Step title="Click Send to Ramp">
+    Click the **Send to Ramp** button in the bill detail view.
+  </Step>
+  <Step title="Select a payment method">
+    Choose a payment method for this bill, or leave it set to the vendor's default payment method.
+  </Step>
+  <Step title="Confirm">
+    Click **Confirm**. The bill is created in Ramp as a draft and the invoice PDF is attached automatically.
+  </Step>
+</Steps>
+
+<Tip>
+  Configure vendor payment methods in **Vendors > [Vendor] > Payment Methods** before submitting bills to Ramp to avoid delays during the payment approval process.
+</Tip>
+
+## Bill status in Ramp
+
+Invoice Edge reflects the current Ramp bill status in real time. Here's what each status means:
+
+| Status | Meaning |
+|--------|---------|
+| **Draft** | The bill has been created in Ramp but not yet submitted for approval |
+| **Submitted** | The bill has been sent through Ramp's approval workflow |
+| **Approved** | The bill has been approved and is ready for payment |
+| **Paid** | Payment has been completed and the bill is closed |
+| **Rejected** | The bill was declined during Ramp's approval process |
+| **Cancelled** | The bill was cancelled before payment was completed |
+
+## Vendor sync
+
+Vendors are synced from Invoice Edge to Ramp automatically when you add or update a vendor record. To manually trigger a sync for a specific vendor, go to **Vendors > [Vendor] > Ramp > Sync Now**.
+
+Keeping vendor records up to date in Invoice Edge — including bank account details and payment preferences — ensures that Ramp has accurate information when bills are submitted for payment.
+
+## Webhooks
+
+Ramp sends payment status updates to Invoice Edge at:
+
+```
+POST /v1/ramp/webhooks
+```
+
+Webhook subscriptions are created and managed automatically as part of the OAuth connection flow. Invoice Edge listens for bill status changes, payment confirmations, and vendor updates from Ramp so your records stay current without manual intervention.

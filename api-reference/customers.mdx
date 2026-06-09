@@ -1,0 +1,133 @@
+---
+title: "Invoice Edge Customers API: Query Square Customer Records"
+sidebarTitle: "Customers"
+description: "Query and manage customer records synced from Square into Invoice Edge. Filter by status, date, and more for CRM and reporting use cases."
+---
+
+Invoice Edge automatically syncs customer records from your connected Square account. Customer data flows in whenever a new customer is created or updated in Square — including their name, contact details, loyalty status, and order history reference. The Customers API gives you read access to this synced data, allowing you to build customer-level reporting, export to CRM systems, or look up customer details during support workflows. All endpoints require a valid `Authorization: Bearer` token.
+
+---
+
+### GET /v1/customers
+
+Return a paginated list of all customers synced from Square. Use the optional `search` parameter to find customers by name, email, or phone number, and the `status` parameter to filter by account status.
+
+#### Query Parameters
+
+<ParamField query="search" type="string">
+  Search term matched against customer name, email, and phone. For example, `search=jane` returns customers whose name, email, or phone contains "jane" (case-insensitive).
+</ParamField>
+
+<ParamField query="status" type="string">
+  Filter by customer status. Accepted values: `active`, `inactive`.
+</ParamField>
+
+<ParamField query="from_date" type="string">
+  ISO 8601 date (`YYYY-MM-DD`). Return customers created on or after this date.
+</ParamField>
+
+<ParamField query="to_date" type="string">
+  ISO 8601 date (`YYYY-MM-DD`). Return customers created on or before this date.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  Number of results per page. Maximum `100`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor from `next_cursor` in the previous response.
+</ParamField>
+
+**Request:**
+
+```bash
+curl "https://api.invoiceedge.com/v1/customers?search=jane&status=active&limit=10" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "data": [
+    {
+      "id": "cus_sq_7K2M9N",
+      "square_customer_id": "sq_CUST_7K2M9N4P",
+      "given_name": "Jane",
+      "family_name": "Hoffman",
+      "email": "jane.hoffman@example.com",
+      "phone": "+1-415-555-0134",
+      "status": "active",
+      "total_order_count": 14,
+      "created_at": "2024-08-22T10:15:00Z",
+      "updated_at": "2025-01-10T08:40:00Z"
+    },
+    {
+      "id": "cus_sq_3X8T1Q",
+      "square_customer_id": "sq_CUST_3X8T1Q5R",
+      "given_name": "Janelle",
+      "family_name": "Torres",
+      "email": "janelle.t@example.com",
+      "phone": "+1-503-555-0271",
+      "status": "active",
+      "total_order_count": 3,
+      "created_at": "2024-12-01T16:00:00Z",
+      "updated_at": "2025-01-05T12:00:00Z"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+---
+
+### GET /v1/customers/:id
+
+Retrieve the full profile for a single customer, including their contact details and order summary.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The Invoice Edge customer ID (e.g. `cus_sq_7K2M9N`). This is the `id` field from the list response, not the Square customer ID.
+</ParamField>
+
+**Request:**
+
+```bash
+curl https://api.invoiceedge.com/v1/customers/cus_sq_7K2M9N \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "id": "cus_sq_7K2M9N",
+  "square_customer_id": "sq_CUST_7K2M9N4P",
+  "given_name": "Jane",
+  "family_name": "Hoffman",
+  "email": "jane.hoffman@example.com",
+  "phone": "+1-415-555-0134",
+  "address": {
+    "address_line_1": "312 Valencia St",
+    "address_line_2": "Apt 4B",
+    "city": "San Francisco",
+    "state": "CA",
+    "postal_code": "94103",
+    "country": "US"
+  },
+  "status": "active",
+  "note": "Prefers oat milk. Regulars discount applied.",
+  "total_order_count": 14,
+  "total_spend_money": {
+    "amount": 38420,
+    "currency": "USD"
+  },
+  "created_at": "2024-08-22T10:15:00Z",
+  "updated_at": "2025-01-10T08:40:00Z"
+}
+```
+
+<Note>
+  Customer records in Invoice Edge are read-only. To create or modify customer profiles, use the Square API or the Square dashboard directly. Changes made in Square are synced to Invoice Edge automatically within seconds via webhook.
+</Note>

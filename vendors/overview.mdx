@@ -1,0 +1,76 @@
+---
+title: "Vendor Management Overview — Invoice Edge Suppliers"
+sidebarTitle: "Overview"
+description: "Manage every supplier in Invoice Edge — vendor profiles, product catalogs, purchase orders, analytics, and the self-serve vendor portal."
+---
+
+The Vendors module is the central hub for managing every aspect of your supplier relationships in Invoice Edge. From storing contact details and payment terms to uploading product catalogs, issuing purchase orders, and sharing a self-serve portal with your suppliers, everything you need to run a tight accounts payable operation lives here. Changes you make in the Vendors module flow automatically into your AP ledger, inventory levels, and bill-matching workflows — so your books stay accurate without extra manual work.
+
+<CardGroup cols={2}>
+  <Card title="Vendor Catalog" icon="table" href="/vendors/vendor-catalog">
+    Upload CSV or Excel price lists and match vendor items to your product catalog.
+  </Card>
+  <Card title="Purchase Orders" icon="file-invoice" href="/vendors/purchase-orders">
+    Create, submit, and track purchase orders from draft through delivery.
+  </Card>
+  <Card title="Vendor Portal" icon="globe" href="/vendors/vendor-portal">
+    Share a secure, login-free link so suppliers can manage returns and view statements.
+  </Card>
+  <Card title="Vendor Analytics" icon="chart-bar" href="/vendors/overview">
+    Track spend by vendor, monitor average cost history, and surface unmatched catalog items.
+  </Card>
+</CardGroup>
+
+## Key capabilities
+
+- **Vendor profiles** — store each supplier's name, aliases, billing address, payment terms (e.g., net30, net60), notes, and the AP account it maps to in your chart of accounts.
+- **Catalog upload and matching** — import a vendor's price list as a CSV or Excel file. Invoice Edge automatically matches items to your product catalog and flags anything it can't resolve for manual review.
+- **Purchase orders** — build POs directly from a vendor's catalog, set expected delivery dates, and track status through a multi-stage lifecycle from draft to received.
+- **Analytics** — see your top vendors by spend, watch average unit cost trend over time, and get a clear count of unmatched catalog items that need attention.
+- **Vendor portal** — generate a time-limited, password-free link that lets suppliers view return requests, acknowledge credits, and check statements without needing an Invoice Edge account.
+
+## Finding vendors
+
+Use the **global search bar** at the top of any page and type a vendor name to jump straight to that vendor's profile. For a full list, go to **Vendors → Directory**.
+
+On the Directory page you can filter vendors by:
+
+- **Name** — partial matches are supported.
+- **Category** — group vendors by the type of goods or services they supply.
+- **Sync status** — quickly spot vendors whose catalogs are out of date or have unmatched items.
+
+Click any row to open the vendor's profile, where you'll find tabs for their catalog, purchase orders, bills, and portal settings.
+
+## Creating a vendor via API
+
+You can create vendors programmatically using the `POST /v1/vendors` endpoint. Send a JSON body with at minimum the vendor's `vendor_name`. Additional fields such as `payment_terms`, `address`, `note`, and `contact_info` can be included in the same request.
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/vendors \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"vendor_name": "Acme Foods", "payment_terms": "net30", "address": "123 Supplier Ave, Chicago, IL 60601"}'
+```
+
+A successful request returns `201 Created` with the full vendor object:
+
+```json
+{
+  "success": true,
+  "message": "Vendor created successfully",
+  "vendor": {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "vendor_name": "Acme Foods",
+    "payment_terms": "net30",
+    "address": "123 Supplier Ave, Chicago, IL 60601",
+    "note": null,
+    "is_active": true,
+    "created_at": "2024-11-14T09:22:31Z",
+    "updated_at": "2024-11-14T09:22:31Z"
+  }
+}
+```
+
+<Tip>
+  Store the returned `id` — you'll use it in subsequent requests to retrieve, update, or delete the vendor via `GET /v1/vendors/:id`, `PATCH /v1/vendors/:id`, and `DELETE /v1/vendors/:id`.
+</Tip>

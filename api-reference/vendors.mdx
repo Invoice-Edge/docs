@@ -1,0 +1,237 @@
+---
+title: "Invoice Edge Vendors API Reference: Manage Supplier Records"
+sidebarTitle: "Vendors"
+description: "REST endpoints for vendor management in Invoice Edge. List, create, update, and delete vendors. Manage AP accounts and payment terms."
+---
+
+The Vendors API lets you manage the suppliers and service providers in your Invoice Edge account. Vendors are referenced throughout the platform — bills are associated with vendors, purchase orders are issued to vendors, and payment terms are defined at the vendor level. You can create and manage vendors programmatically to keep your vendor master data in sync with an ERP or procurement system. All endpoints require a valid `Authorization: Bearer` token.
+
+---
+
+### GET /v1/vendors
+
+Return a list of all vendors in your account. Use the optional `q` query parameter to search by vendor name or email address.
+
+#### Query Parameters
+
+<ParamField query="q" type="string">
+  Search term to filter vendors by name or email. For example, `q=acme` returns all vendors whose name or email contains "acme" (case-insensitive).
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  Number of results per page. Maximum `100`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor from `next_cursor` in the previous response.
+</ParamField>
+
+**Request:**
+
+```bash
+curl "https://api.invoiceedge.com/v1/vendors?q=acme&limit=10" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "data": [
+    {
+      "id": "ven_xyz789",
+      "name": "Acme Supplies Co.",
+      "email": "ap@acmesupplies.com",
+      "payment_terms": "net30",
+      "contact_name": "Sandra Lee",
+      "phone": "+1-415-555-0182",
+      "created_at": "2024-11-03T12:00:00Z"
+    },
+    {
+      "id": "ven_abc456",
+      "name": "Acme Packaging Ltd.",
+      "email": "invoices@acmepackaging.com",
+      "payment_terms": "net15",
+      "contact_name": "James Okafor",
+      "phone": "+1-312-555-0247",
+      "created_at": "2024-12-17T09:30:00Z"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+---
+
+### POST /v1/vendors
+
+Create a new vendor record. Only `name` is required — all other fields are optional but recommended for complete AP records.
+
+#### Body Parameters
+
+<ParamField body="name" type="string" required>
+  The vendor's display name (e.g. `"Acme Supplies Co."`). Must be unique within your account.
+</ParamField>
+
+<ParamField body="email" type="string">
+  The vendor's accounts payable email address. Used for remittance notifications.
+</ParamField>
+
+<ParamField body="payment_terms" type="string">
+  Standard payment terms, e.g. `"net30"`, `"net15"`, `"net60"`, or `"due_on_receipt"`.
+</ParamField>
+
+<ParamField body="contact_name" type="string">
+  Full name of the primary contact at this vendor.
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Contact phone number in E.164 format (e.g. `"+14155550182"`).
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/vendors \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Riverside Paper Co.",
+    "email": "billing@riversidepaper.com",
+    "payment_terms": "net30",
+    "contact_name": "Maria Gonzalez",
+    "phone": "+1-503-555-0193"
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "id": "ven_riv89x",
+  "name": "Riverside Paper Co.",
+  "email": "billing@riversidepaper.com",
+  "payment_terms": "net30",
+  "contact_name": "Maria Gonzalez",
+  "phone": "+1-503-555-0193",
+  "created_at": "2025-01-20T11:45:00Z"
+}
+```
+
+---
+
+### GET /v1/vendors/:id
+
+Retrieve the full details for a single vendor by ID.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique ID of the vendor (e.g. `ven_riv89x`).
+</ParamField>
+
+**Request:**
+
+```bash
+curl https://api.invoiceedge.com/v1/vendors/ven_riv89x \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "id": "ven_riv89x",
+  "name": "Riverside Paper Co.",
+  "email": "billing@riversidepaper.com",
+  "payment_terms": "net30",
+  "contact_name": "Maria Gonzalez",
+  "phone": "+1-503-555-0193",
+  "created_at": "2025-01-20T11:45:00Z",
+  "updated_at": "2025-01-20T11:45:00Z"
+}
+```
+
+---
+
+### PATCH /v1/vendors/:id
+
+Update one or more fields on an existing vendor. Only the fields you include in the request body are modified — all other fields remain unchanged.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique ID of the vendor to update.
+</ParamField>
+
+#### Body Parameters
+
+<ParamField body="name" type="string">
+  Updated vendor name.
+</ParamField>
+
+<ParamField body="email" type="string">
+  Updated AP email address.
+</ParamField>
+
+<ParamField body="payment_terms" type="string">
+  Updated payment terms, e.g. `"net60"`.
+</ParamField>
+
+<ParamField body="contact_name" type="string">
+  Updated primary contact name.
+</ParamField>
+
+<ParamField body="phone" type="string">
+  Updated phone number.
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X PATCH https://api.invoiceedge.com/v1/vendors/ven_riv89x \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "payment_terms": "net45",
+    "email": "accounts@riversidepaper.com"
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "id": "ven_riv89x",
+  "name": "Riverside Paper Co.",
+  "email": "accounts@riversidepaper.com",
+  "payment_terms": "net45",
+  "contact_name": "Maria Gonzalez",
+  "phone": "+1-503-555-0193",
+  "created_at": "2025-01-20T11:45:00Z",
+  "updated_at": "2025-02-04T08:15:00Z"
+}
+```
+
+---
+
+### DELETE /v1/vendors/:id
+
+Permanently delete a vendor. Vendors that have associated bills, purchase orders, or payments cannot be deleted — you will receive a `409 Conflict` error. Archive bills or reassign them before deleting the vendor.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique ID of the vendor to delete.
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X DELETE https://api.invoiceedge.com/v1/vendors/ven_riv89x \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+A successful deletion returns HTTP `204 No Content` with an empty body.

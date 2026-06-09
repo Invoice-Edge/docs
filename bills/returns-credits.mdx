@@ -1,0 +1,75 @@
+---
+title: "Vendor Returns and AP Credits Management | Invoice Edge"
+sidebarTitle: "Returns & Credits"
+description: "Initiate vendor returns from any bill line item, track return status across three stages, and apply AP credits when your vendor confirms the return."
+---
+
+Vendor returns are an unavoidable part of retail operations — wrong quantities, damaged goods, and pricing discrepancies all require a paper trail that ties back to the original invoice. Invoice Edge lets you initiate a return directly from any bill line item, track whether goods have been physically sent back or a credit-only arrangement has been agreed, and record AP credits when the vendor confirms. Every return stays linked to the original bill, giving you a complete audit trail without managing separate return documentation.
+
+## Initiating a return
+
+You can start a return on any line item within a bill, regardless of the bill's current status. Returns do not change the bill's own status — they are tracked as separate records linked to the bill.
+
+<Steps>
+  <Step title="Open the bill">
+    Navigate to **Bills** and click the bill that contains the line item you need to return. The bill detail page shows all line items extracted by Bill Copilot.
+  </Step>
+  <Step title="Click New Return on the line item">
+    Hover over the line item you want to return and click the **New Return** button that appears on the right side of the row. A return panel slides open alongside the bill.
+  </Step>
+  <Step title="Enter the return details">
+    Fill in the quantity being returned, the reason for the return, and any notes for the vendor. Bill Copilot may suggest a return reason and notes based on the item description — accept or override these as needed.
+  </Step>
+  <Step title="Submit the return">
+    Click **Submit Return**. Invoice Edge creates the return record and, if the vendor has an email address on file, sends them an automatic notification with the return details and your reference number.
+  </Step>
+</Steps>
+
+<Note>
+  You can initiate multiple returns against the same line item as long as the cumulative returned quantity does not exceed the original billed quantity. Invoice Edge validates this and shows you the remaining returnable quantity in the return panel.
+</Note>
+
+## Return statuses
+
+Every return in Invoice Edge has one of three statuses that reflect where the return stands in the vendor reconciliation process.
+
+| Status | Meaning |
+|---|---|
+| **Returned** | The goods have been physically returned to the vendor and the return is logged. The vendor has not yet issued a credit. |
+| **Not Returned** | The vendor has acknowledged the discrepancy and agreed to issue a credit, but the goods are not being physically returned (e.g., damaged goods the vendor has agreed to write off). |
+| **Credit Received** | The vendor has issued an AP credit for the return. The credit has been applied to the vendor's balance in Invoice Edge. |
+
+Update a return's status from the return detail page or directly from the **Bills > Returns** dashboard. Status changes are timestamped and included in the return's audit log.
+
+## Quick Return workflow
+
+When you need to process a return urgently — for example, if a delivery needs to go back with the driver before the bill has been fully reviewed — use the **Quick Return** button at the top of the bill detail page. This shortcut skips the line item selection step and lets you enter the return quantity, reason, and notes for the full bill in a single form.
+
+Quick Returns are assigned a due date automatically based on the vendor's configured return schedule. You can find and adjust a vendor's return schedule in **Vendors > [Vendor] > Return Policy**. If no schedule is configured, the default due date is 7 business days from the return submission date.
+
+<Tip>
+  Use the **Returns dashboard** at **Bills > Returns** to see all open returns across every vendor in one place. You can filter by status, vendor, and due date to prioritize follow-ups and ensure no return ages without a resolution.
+</Tip>
+
+## AP credits
+
+When you mark a return as **Credit Received**, Invoice Edge automatically creates an AP credit and applies it to the vendor's outstanding balance. The credit amount defaults to the line item unit price multiplied by the returned quantity, including any applicable taxes that were on the original bill.
+
+AP credits appear on the vendor's account ledger in **Vendors > [Vendor] > Ledger** and are taken into account automatically when future bills from the same vendor are paid via Ramp. If the credit exceeds the next bill's amount, the remaining credit carries forward to subsequent bills.
+
+If the credit amount the vendor issues differs from what Invoice Edge calculated, open the return record and click **Edit Credit Amount** to enter the vendor-confirmed figure before marking the status as Credit Received.
+
+## Vendor notifications
+
+Invoice Edge sends an automatic email to the vendor when you submit a return, provided the vendor has an email address configured. The notification includes:
+
+- Your company name and the original invoice number
+- The item(s) being returned, quantities, and reason
+- Your return reference number for the vendor's records
+- Any notes you entered during the return submission
+
+To set up or update the email address used for return notifications, go to **Vendors > [Vendor] > Contact** and enter the address in the **Returns contact email** field. This can be a different address from the vendor's general billing contact, which is useful when your vendor has a dedicated returns or logistics department.
+
+<Note>
+  If no returns contact email is configured for a vendor, Invoice Edge will not send an automatic notification. You will see a warning when you submit the return reminding you to contact the vendor directly.
+</Note>

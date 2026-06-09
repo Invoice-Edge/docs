@@ -1,0 +1,69 @@
+---
+title: "Invoice Edge Webhooks: Square and Ramp Event Integration"
+sidebarTitle: "Webhooks"
+description: "Invoice Edge receives webhooks from Square and Ramp to sync real-time data. Learn how webhooks are verified and what events are delivered."
+---
+
+Invoice Edge consumes webhooks from its connected integrations — Square and Ramp — to keep your data synchronized in real time without polling. When an order is completed in Square, a payment is processed in Ramp, or a catalog item is updated, the respective platform sends an HTTP event to Invoice Edge, which processes it immediately. You don't need to build or host any webhook receivers yourself. Invoice Edge manages these endpoints internally and handles all verification, parsing, and data reconciliation automatically.
+
+## How webhooks work
+
+Invoice Edge is the **receiver** in this flow. Square and Ramp send events to Invoice Edge when things happen on their side — you don't send webhooks to Invoice Edge, and you don't need to build any webhook infrastructure. The integration works like this:
+
+1. You connect Square or Ramp from **Settings → Integrations**.
+2. Invoice Edge automatically registers its internal webhook endpoint with the respective platform.
+3. Square and Ramp send signed event payloads to Invoice Edge whenever relevant activity occurs.
+4. Invoice Edge verifies the signature, processes the event, and updates your data immediately.
+
+## Square Webhooks
+
+Invoice Edge receives Square webhook events automatically once your Square account is connected. This endpoint is registered on your behalf during the Square OAuth connection flow — no manual configuration is required in your Square Developer dashboard.
+
+When you connect your Square account from **Settings → Integrations**, Invoice Edge registers all relevant event subscriptions automatically.
+
+Webhook signatures from Square are verified on every incoming request using Square's HMAC-SHA256 signature scheme. Requests with invalid or missing signatures are rejected before any data is processed.
+
+## Ramp Webhooks
+
+Invoice Edge receives bill payment status updates from Ramp automatically once your Ramp account is connected. When you connect your Ramp account, Invoice Edge automatically registers its endpoint with Ramp's webhook system.
+
+Payment events from Ramp — such as a bill being marked as paid or a vendor's details changing — are processed in real time and reflected immediately in your Invoice Edge bills and vendor records.
+
+## Signature Verification
+
+Both Square and Ramp use HMAC-based signature verification to ensure webhook events are genuine. Each incoming request includes a signature header that Invoice Edge validates against the shared secret established during OAuth setup:
+
+- **Square** — uses the `X-Square-Hmacsha256-Signature` header
+- **Ramp** — uses the `X-Ramp-Signature` header
+
+Invoice Edge handles verification automatically. If a signature check fails — for example, because a request was tampered with in transit — the request is rejected and an alert is logged internally. You do not need to implement any signature validation code.
+
+<Note>
+  If you need to inspect raw webhook events received by Invoice Edge — for example, to debug a sync issue — contact Invoice Edge support. Raw webhook payload logs are retained for **7 days** and are available on request.
+</Note>
+
+## Event Types from Square
+
+Invoice Edge processes the following Square webhook event types:
+
+| Event | Description |
+|---|---|
+| `order.created` | A new order was opened at one of your Square locations |
+| `order.updated` | An existing order was modified — for example, a line item was added or a discount applied |
+| `payment.completed` | A payment was successfully processed against an order |
+| `catalog.updated` | A product, variation, or category was created or modified in your Square catalog |
+| `customer.created` | A new customer record was created in Square |
+
+## Event Types from Ramp
+
+Invoice Edge processes the following Ramp webhook event types:
+
+| Event | Description |
+|---|---|
+| `bill.updated` | A bill's status changed in Ramp — for example, it moved to `scheduled` or `paid` |
+| `payment.completed` | A payment was successfully disbursed from Ramp for a bill |
+| `vendor.updated` | A vendor's details (e.g. payment method or bank account) were updated in Ramp |
+
+<Warning>
+  The webhook endpoints that receive events from Square and Ramp are internal infrastructure endpoints managed by Invoice Edge. They are not intended for use by your own HTTP clients. These endpoints expect payloads in the exact signed format sent by Square and Ramp respectively, and will reject any requests that do not include valid platform signatures.
+</Warning>

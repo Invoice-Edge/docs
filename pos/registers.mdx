@@ -1,0 +1,68 @@
+---
+title: "Configure and Monitor POS Registers in Invoice Edge"
+sidebarTitle: "Registers"
+description: "Configure POS registers in Invoice Edge, monitor connection health, manage register tokens, and enable discounts and coupons for your store."
+---
+
+Each physical checkout terminal in your store is represented as a register in Invoice Edge. Registers authenticate with a unique token and communicate through your Square integration, so every sale, refund, and discount is captured automatically. You can add as many registers as your store needs, monitor their connection health from a single screen, and rotate tokens whenever you need to without taking the terminal offline for long.
+
+## Adding a register
+
+Before your POS terminal can sync with Invoice Edge, you need to create a register record and give the terminal its token.
+
+<Steps>
+  <Step title="Open Settings > Devices">
+    In Invoice Edge, navigate to **Settings** and select **Devices** from the left-hand menu.
+  </Step>
+  <Step title="Click Add Register">
+    Select **Add Register** in the top-right corner of the device list.
+  </Step>
+  <Step title="Name the register and set its location">
+    Give the register a descriptive name (for example, "Front Lane 1") and assign it to the correct store location. This label appears in your sales reports and the device health list.
+  </Step>
+  <Step title="Copy the register token">
+    Invoice Edge generates a unique token for the register via the `POST /v1/pos/auth/exchange` endpoint. Copy this token and enter it in the authentication settings on your POS terminal. The terminal will connect to Invoice Edge automatically once the token is accepted.
+  </Step>
+</Steps>
+
+## Register health monitoring
+
+Invoice Edge relies on a heartbeat signal to track the status of each terminal. Your registers report their health periodically, and the device list in **Settings > Devices** surfaces this information so you can spot connection issues before they affect your staff or customers.
+
+For each register you will see:
+
+- **Last heartbeat** — the timestamp of the most recent health report from the terminal
+- **Connection status** — whether the register is currently online, degraded, or unreachable
+
+If a register stops reporting heartbeats, its status changes automatically so you know to investigate. No configuration is needed to enable heartbeat monitoring — it is active for every register from the moment the token is accepted.
+
+## Managing register tokens
+
+Register tokens are the credentials your terminals use to authenticate with Invoice Edge. You may need to reissue a token after a device reset, a hardware swap, or a suspected credential leak.
+
+To reissue a token:
+
+<Steps>
+  <Step title="Go to Settings > Devices">
+    Navigate to **Settings > Devices** in Invoice Edge.
+  </Step>
+  <Step title="Locate the register">
+    Find the register whose token you want to rotate in the device list.
+  </Step>
+  <Step title="Open the register menu">
+    Click the **⋯** menu on the right side of the register row.
+  </Step>
+  <Step title="Select Reissue Token">
+    Choose **Reissue Token**. Invoice Edge immediately invalidates the old token and generates a new one. Copy the new token and enter it on your POS terminal to restore the connection.
+  </Step>
+</Steps>
+
+<Warning>
+  Deleting a register token immediately disconnects that terminal — it will be unable to process transactions or sync data until a new token is entered. Only delete a token if you are decommissioning the device entirely. If you simply need to rotate credentials, use **Reissue Token** instead.
+</Warning>
+
+## Discounts and coupons
+
+Invoice Edge supports discounts and coupons applied at the register through Square. To make sure discounts are available to your staff, you first need to enable them in Invoice Edge settings.
+
+To enable discounts, go to **Settings > Operations** and turn on the discount feature for your location. Once enabled, any discount or coupon your staff applies at the register is captured by Square and synced back to Invoice Edge automatically. Discounted transactions appear in your sales reports with the original price, the discount amount, and the final sale price broken out separately, so you always have a clear record of promotional activity.

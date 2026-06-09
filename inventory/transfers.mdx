@@ -1,0 +1,102 @@
+---
+title: "Transfer Stock Between Locations and Bins in Invoice Edge"
+sidebarTitle: "Transfers"
+description: "Request, fulfill, and receive inventory transfers between locations or bins in Invoice Edge. Use the mobile interface for warehouse-floor workflows."
+---
+
+Stock transfers let you move inventory between locations or between bins within the same location while maintaining an accurate, real-time record of where every unit is at every step of the process. Whether you're replenishing a retail floor from the backroom, redistributing slow-moving stock across stores, or shuffling items between warehouse sections, Invoice Edge tracks each transfer through a three-stage workflow — request, fulfill, receive — so nothing gets lost in transit and your inventory figures stay reliable.
+
+## Creating a transfer request
+
+<Steps>
+  <Step title="Open Stock Transfers">
+    Go to **Stock Transfers** in the main navigation to see a list of all pending, in-progress, and completed transfers.
+  </Step>
+  <Step title="Start a new transfer">
+    Click **New Transfer**. You'll be taken to the transfer creation form.
+  </Step>
+  <Step title="Select source and destination">
+    Choose the **source location** (where stock is leaving from) and the **destination location** (where stock is going). For bin-level transfers within the same location, you can specify bins at this step or leave them for the fulfillment stage.
+  </Step>
+  <Step title="Add items and quantities">
+    Search for each product variation you want to transfer and enter the quantity. Invoice Edge shows available stock at the source location in real time so you can avoid requesting more than is on hand.
+  </Step>
+  <Step title="Submit the request">
+    Click **Submit Request**. The transfer is now visible to warehouse staff for fulfillment.
+  </Step>
+</Steps>
+
+## Transfer workflow
+
+Each transfer progresses through three stages:
+
+| Stage | Performed by | Description |
+|---|---|---|
+| **Request** | Manager / planner | Transfer is created with items, quantities, source, and destination. System quantity is not yet adjusted. |
+| **Fulfill** | Warehouse staff | Staff pick items from the source location and mark each line as fulfilled. System decrements source stock when fulfillment is confirmed. |
+| **Receive** | Destination staff | Destination confirms physical receipt of items. System increments destination stock and closes the transfer. |
+
+This three-stage model ensures system inventory reflects reality at every point: stock is not added to the destination until it has physically arrived, and it is not removed from the source until it has been picked.
+
+## Bin-to-bin transfers
+
+For quick restocking within the same location — for example, moving units from the backroom bin to the shelf bin — use the **Quick Transfer** button on any product's inventory detail panel.
+
+1. Find the product in **Current Inventory** and open its detail panel.
+2. Click **Quick Transfer**.
+3. Select the **source bin** and the **destination bin**.
+4. Enter the quantity to move and confirm.
+
+Quick transfers are processed immediately without a separate fulfillment stage, making them ideal for routine restocking tasks where a full three-stage workflow would add unnecessary friction.
+
+## Mobile transfer workflow
+
+For floor-level and warehouse-floor workflows, open a browser on any phone or tablet and navigate to:
+
+```
+/mobile/stock-transfer
+```
+
+The mobile interface lists all open transfers assigned to your location. Select a transfer to begin fulfilling it. **Scan item barcodes** to add or confirm lines — the scanner matches the barcode to the correct product variation automatically, reducing pick errors.
+
+As you fulfill each line, the mobile interface updates the transfer in real time. Managers on the dashboard can track fulfillment progress without interrupting staff on the floor.
+
+## TV Fulfillment Board
+
+For large warehouse operations, you can display all open transfer requests on a TV screen mounted on the warehouse floor. Navigate to:
+
+```
+/tv
+```
+
+The TV Fulfillment Board shows a live list of pending and in-progress transfers, including which items need to be picked and their current status. It refreshes automatically so staff always see the latest assignments without checking a phone or desktop.
+
+To set up the TV board, go to **Settings > Devices** and click **Pair New Device**. Follow the on-screen instructions to link the TV to your account. Once paired, the TV will display your location's transfer queue automatically.
+
+## Batch transfer API
+
+You can move multiple items in a single atomic transfer request using the Invoice Edge REST API. This is useful for integrations with warehouse management systems, ERP platforms, or custom automation scripts.
+
+**Endpoint:** `POST /v1/inventory/transfer/batch`
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/inventory/transfer/batch \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [
+      {
+        "product_variation_id": "var_123",
+        "from_location_id": "loc_abc",
+        "to_location_id": "loc_xyz",
+        "quantity": 10
+      }
+    ]
+  }'
+```
+
+The request is processed atomically — if any item in the `items` array cannot be transferred (for example, insufficient stock), the entire request is rejected and no quantities are adjusted. This prevents partial transfers that leave your inventory in an inconsistent state.
+
+<Note>
+  API-initiated transfers skip the fulfillment stage and move directly to **Received** status. Use this endpoint only for integrations where fulfillment tracking is managed externally.
+</Note>

@@ -1,0 +1,249 @@
+---
+title: "Invoice Edge Bills API Reference: Create and Manage Bills"
+sidebarTitle: "Bills"
+description: "REST endpoints for managing vendor bills in Invoice Edge. Create, list, retrieve, update, and delete bills. Submit for approval and track status."
+---
+
+The Bills API is the core of Invoice Edge's accounts payable workflow. You can upload vendor bill PDFs or images, and Invoice Edge's Bill Copilot AI will automatically extract the vendor, line items, amounts, and due dates. Once ingested, bills move through a status lifecycle — `new` → `in_review` → `approved` → `paid` — and can be matched to purchase orders, synced to accounting software, or paid via Ramp. All endpoints below require a valid `Authorization: Bearer` token.
+
+---
+
+### GET /v1/bills
+
+List all bills associated with your account. You can filter by status, vendor, and date range, and paginate through results using cursor-based pagination.
+
+#### Query Parameters
+
+<ParamField query="status" type="string">
+  Filter by bill status. Accepted values: `new`, `in_review`, `approved`, `paid`, `rejected`.
+</ParamField>
+
+<ParamField query="vendor_id" type="string">
+  Return only bills belonging to the specified vendor ID (e.g. `ven_xyz789`).
+</ParamField>
+
+<ParamField query="from_date" type="string">
+  ISO 8601 date (`YYYY-MM-DD`). Return bills with an `invoice_date` on or after this date.
+</ParamField>
+
+<ParamField query="to_date" type="string">
+  ISO 8601 date (`YYYY-MM-DD`). Return bills with an `invoice_date` on or before this date.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="20">
+  Number of results to return per page. Maximum `100`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor returned as `next_cursor` in the previous response. Omit for the first page.
+</ParamField>
+
+**Request:**
+
+```bash
+curl "https://api.invoiceedge.com/v1/bills?status=approved&vendor_id=ven_xyz789&limit=5" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "data": [
+    {
+      "id": "bill_abc123",
+      "status": "approved",
+      "vendor_id": "ven_xyz789",
+      "total_amount": 1250.00,
+      "currency": "USD",
+      "invoice_date": "2025-01-10",
+      "due_date": "2025-02-10",
+      "created_at": "2025-01-11T08:00:00Z"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+---
+
+### POST /v1/bills
+
+Upload a new vendor bill by submitting a PDF or image file. Invoice Edge's Bill Copilot AI processes the document automatically, extracting vendor, line items, amounts, tax, and due dates. If `vendor_id` is omitted, Bill Copilot will attempt to detect the vendor from the document.
+
+#### Form Parameters
+
+<ParamField body="file" type="binary" required>
+  The bill document. Accepted formats: PDF, PNG, JPG, WEBP. Maximum file size: 20 MB. Use `multipart/form-data` encoding.
+</ParamField>
+
+<ParamField body="vendor_id" type="string">
+  The ID of the vendor this bill belongs to (e.g. `ven_xyz789`). Optional — if omitted, Bill Copilot will attempt to detect the vendor automatically from the document content.
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/bills \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -F "file=@/path/to/invoice-jan-2025.pdf" \
+  -F "vendor_id=ven_xyz789"
+```
+
+**Response:**
+
+```json
+{
+  "id": "bill_def456",
+  "status": "new",
+  "vendor_id": "ven_xyz789",
+  "created_at": "2025-01-11T08:00:00Z"
+}
+```
+
+<Note>
+  After upload, Bill Copilot AI processes the document asynchronously. The bill's `status` will transition from `new` to `in_review` once extraction is complete, typically within a few seconds. Poll `GET /v1/bills/:id` or listen for a webhook event to detect when processing finishes.
+</Note>
+
+---
+
+### GET /v1/bills/:id
+
+Retrieve a single bill with its full details, including all extracted line items.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique ID of the bill to retrieve (e.g. `bill_def456`).
+</ParamField>
+
+**Request:**
+
+```bash
+curl https://api.invoiceedge.com/v1/bills/bill_def456 \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "id": "bill_def456",
+  "status": "in_review",
+  "vendor_id": "ven_xyz789",
+  "vendor_name": "Acme Supplies Co.",
+  "total_amount": 1250.00,
+  "currency": "USD",
+  "invoice_date": "2025-01-10",
+  "due_date": "2025-02-10",
+  "notes": null,
+  "line_items": [
+    {
+      "id": "li_001",
+      "description": "Office Paper A4 (Case)",
+      "quantity": 10,
+      "unit_price": 45.00,
+      "uom": "case"
+    },
+    {
+      "id": "li_002",
+      "description": "Toner Cartridge — Black",
+      "quantity": 4,
+      "unit_price": 95.00,
+      "uom": "each"
+    },
+    {
+      "id": "li_003",
+      "description": "Shipping & Handling",
+      "quantity": 1,
+      "unit_price": 50.00,
+      "uom": "flat"
+    }
+  ],
+  "created_at": "2025-01-11T08:00:00Z"
+}
+```
+
+---
+
+### PATCH /v1/bills/:id
+
+Update fields on an existing bill or change its status. Use this endpoint to approve a bill (set `status: "approved"`), update the due date, or add reviewer notes. Status transitions must follow the valid lifecycle: `new` → `in_review` → `approved` or `rejected`.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique ID of the bill to update.
+</ParamField>
+
+#### Body Parameters
+
+<ParamField body="status" type="string">
+  New status for the bill. Accepted values: `in_review`, `approved`, `rejected`.
+</ParamField>
+
+<ParamField body="due_date" type="string">
+  Updated due date in ISO 8601 format (`YYYY-MM-DD`).
+</ParamField>
+
+<ParamField body="notes" type="string">
+  Free-text notes to attach to the bill for internal reference.
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X PATCH https://api.invoiceedge.com/v1/bills/bill_def456 \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "approved",
+    "due_date": "2025-02-15",
+    "notes": "Approved after line-item review by finance."
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "id": "bill_def456",
+  "status": "approved",
+  "vendor_id": "ven_xyz789",
+  "vendor_name": "Acme Supplies Co.",
+  "total_amount": 1250.00,
+  "currency": "USD",
+  "invoice_date": "2025-01-10",
+  "due_date": "2025-02-15",
+  "notes": "Approved after line-item review by finance.",
+  "created_at": "2025-01-11T08:00:00Z",
+  "updated_at": "2025-01-13T14:30:00Z"
+}
+```
+
+---
+
+### DELETE /v1/bills/:id
+
+Permanently delete a bill. Only bills in `new` or `in_review` status can be deleted. Attempting to delete an `approved` or `paid` bill returns `422 Unprocessable`.
+
+#### Path Parameters
+
+<ParamField path="id" type="string" required>
+  The unique ID of the bill to delete.
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X DELETE https://api.invoiceedge.com/v1/bills/bill_def456 \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+A successful deletion returns HTTP `204 No Content` with an empty body.
+
+<Warning>
+  Deletion is permanent and cannot be undone. If you need to cancel an approved bill, set its `status` to `rejected` using `PATCH /v1/bills/:id` instead of deleting it.
+</Warning>

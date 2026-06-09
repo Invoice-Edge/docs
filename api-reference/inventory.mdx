@@ -1,0 +1,224 @@
+---
+title: "Invoice Edge Inventory API: Stock Levels and Transfers"
+sidebarTitle: "Inventory"
+description: "REST endpoints for querying stock levels, submitting inventory count sessions, and transferring items between locations in Invoice Edge."
+---
+
+The Inventory API gives you real-time visibility into stock levels across all your locations and storage bins, and lets you submit count sessions and transfer stock programmatically. Inventory records are tied to product variations (SKUs), locations, and bins. When you receive goods against a purchase order or process a Square sale, inventory is updated automatically. Use this API to integrate with external WMS systems, automate reorder triggers, or run cycle-count workflows. All endpoints require a valid `Authorization: Bearer` token.
+
+---
+
+### GET /v1/inventory
+
+Return current on-hand inventory levels across your locations. You can filter to a specific location, bin, or product category, and flag only items that are at or below their reorder threshold using `low_stock=true`.
+
+#### Query Parameters
+
+<ParamField query="location_id" type="string">
+  Filter results to a specific location (e.g. `loc_downtown`).
+</ParamField>
+
+<ParamField query="bin_id" type="string">
+  Filter results to a specific bin within a location (e.g. `bin_shelf_a3`).
+</ParamField>
+
+<ParamField query="category_id" type="string">
+  Filter results to products belonging to a specific category (e.g. `cat_beverages`).
+</ParamField>
+
+<ParamField query="low_stock" type="boolean">
+  When `true`, return only items at or below their configured reorder threshold.
+</ParamField>
+
+<ParamField query="limit" type="integer" default="50">
+  Number of results per page. Maximum `200`.
+</ParamField>
+
+<ParamField query="cursor" type="string">
+  Pagination cursor from `next_cursor` in the previous response.
+</ParamField>
+
+**Request:**
+
+```bash
+curl "https://api.invoiceedge.com/v1/inventory?location_id=loc_downtown&low_stock=true" \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Response:**
+
+```json
+{
+  "data": [
+    {
+      "product_variation_id": "var_cola_24pk",
+      "product_name": "Cola 24-Pack",
+      "sku": "COLA-24PK-REG",
+      "quantity": 6,
+      "uom": "case",
+      "location_id": "loc_downtown",
+      "bin_id": "bin_shelf_b2",
+      "reorder_threshold": 10,
+      "updated_at": "2025-01-18T07:30:00Z"
+    },
+    {
+      "product_variation_id": "var_wtr_sm",
+      "product_name": "Still Water 500ml",
+      "sku": "WTR-500ML-STL",
+      "quantity": 3,
+      "uom": "each",
+      "location_id": "loc_downtown",
+      "bin_id": "bin_shelf_b4",
+      "reorder_threshold": 24,
+      "updated_at": "2025-01-18T07:30:00Z"
+    }
+  ],
+  "next_cursor": null
+}
+```
+
+---
+
+### POST /v1/inventory/count-sessions
+
+Submit an inventory count session for a location or bin. A count session records the physically counted quantities for one or more product variations at a point in time. Invoice Edge uses this data to reconcile stock levels and flag discrepancies. Submitting a count session does not immediately overwrite on-hand quantities — the session enters a `pending_review` state until approved.
+
+#### Body Parameters
+
+<ParamField body="location_id" type="string" required>
+  The ID of the location being counted.
+</ParamField>
+
+<ParamField body="bin_id" type="string">
+  Optionally scope the count to a specific bin within the location.
+</ParamField>
+
+<ParamField body="counts" type="array" required>
+  An array of count entries, each specifying a product variation and its physically observed quantity.
+</ParamField>
+
+<ParamField body="counts[].product_variation_id" type="string" required>
+  The product variation being counted.
+</ParamField>
+
+<ParamField body="counts[].quantity" type="number" required>
+  The counted quantity.
+</ParamField>
+
+<ParamField body="counts[].uom" type="string" required>
+  Unit of measure for the quantity (e.g. `"case"`, `"each"`, `"kg"`).
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/inventory/count-sessions \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "location_id": "loc_downtown",
+    "bin_id": "bin_shelf_b2",
+    "counts": [
+      {
+        "product_variation_id": "var_cola_24pk",
+        "quantity": 8,
+        "uom": "case"
+      },
+      {
+        "product_variation_id": "var_sprite_24pk",
+        "quantity": 12,
+        "uom": "case"
+      }
+    ]
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "id": "cnt_9f3a2c1b",
+  "status": "pending_review",
+  "location_id": "loc_downtown",
+  "bin_id": "bin_shelf_b2",
+  "count_entries": 2,
+  "submitted_at": "2025-01-19T14:00:00Z",
+  "submitted_by": "tok_abc123"
+}
+```
+
+---
+
+### POST /v1/inventory/transfers
+
+Create a stock transfer to move inventory from one location to another. Transfers are atomic — either all items move successfully or the entire transfer fails. The source location must have sufficient on-hand stock for all items in the transfer.
+
+#### Body Parameters
+
+<ParamField body="source_location_id" type="string" required>
+  The ID of the location from which inventory is being transferred.
+</ParamField>
+
+<ParamField body="destination_location_id" type="string" required>
+  The ID of the location receiving the inventory.
+</ParamField>
+
+<ParamField body="items" type="array" required>
+  An array of items to transfer.
+</ParamField>
+
+<ParamField body="items[].product_variation_id" type="string" required>
+  The product variation to transfer.
+</ParamField>
+
+<ParamField body="items[].quantity" type="number" required>
+  The quantity to transfer.
+</ParamField>
+
+**Request:**
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/inventory/transfers \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "source_location_id": "loc_warehouse",
+    "destination_location_id": "loc_downtown",
+    "items": [
+      {
+        "product_variation_id": "var_cola_24pk",
+        "quantity": 20
+      },
+      {
+        "product_variation_id": "var_wtr_sm",
+        "quantity": 48
+      }
+    ]
+  }'
+```
+
+**Response:**
+
+```json
+{
+  "id": "txfr_7b4e1d2a",
+  "status": "completed",
+  "source_location_id": "loc_warehouse",
+  "destination_location_id": "loc_downtown",
+  "items": [
+    {
+      "product_variation_id": "var_cola_24pk",
+      "quantity": 20
+    },
+    {
+      "product_variation_id": "var_wtr_sm",
+      "quantity": 48
+    }
+  ],
+  "transferred_at": "2025-01-19T15:22:00Z"
+}
+```
+
+<Note>
+  Inventory levels at both the source and destination locations are updated immediately upon a `completed` transfer. If the source location has insufficient stock for any item in the request, the entire transfer is rejected with a `422 Unprocessable` error and no quantities are changed.
+</Note>

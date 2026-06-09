@@ -1,0 +1,68 @@
+---
+title: "Bill Copilot: AI-Powered Bill Processing in Invoice Edge"
+sidebarTitle: "Bill Copilot"
+description: "Bill Copilot automatically extracts vendor, line items, totals, and fees from uploaded PDFs and suggests corrections with confidence ratings."
+---
+
+Bill Copilot is Invoice Edge's built-in AI assistant for accounts payable automation. Every time you upload a PDF bill — whether from the dashboard, Google Drive, or the API — Bill Copilot reads the document, identifies key fields, and populates your bill record automatically. Instead of keying in vendor names, invoice numbers, and line items by hand, your AP team reviews pre-filled data, corrects anything flagged as low confidence, and moves directly to approval. The result is faster processing, fewer data entry errors, and a consistent bill record format regardless of how different vendors format their invoices.
+
+## What Bill Copilot extracts
+
+Bill Copilot attempts to extract the following fields from every uploaded document:
+
+| Field | Description |
+|---|---|
+| **Vendor name** | The name of the issuing vendor, matched against your existing vendor records in Invoice Edge. |
+| **Invoice number** | The vendor's own invoice or reference number, used for duplicate detection and vendor communication. |
+| **Bill date** | The date the invoice was issued by the vendor. |
+| **Due date** | The payment due date as stated on the invoice. |
+| **Line items** | Each line on the invoice, including description, quantity, unit of measure (UOM), and unit price. |
+| **Taxes and fees** | Any tax lines, surcharges, shipping fees, or handling charges listed on the invoice. |
+| **Total amount** | The invoice grand total, including all line items, taxes, and fees. |
+
+All extracted fields are editable. If Bill Copilot misreads a value, click the field directly on the bill detail page to correct it before submitting for approval.
+
+## Confidence ratings
+
+Every field extracted by Bill Copilot is assigned a confidence score from 0 to 100. The score reflects how certain the model is that it read and interpreted the field correctly.
+
+- **High confidence (80–100):** The field is displayed normally. You should still spot-check these, but they are unlikely to need correction.
+- **Medium confidence (50–79):** The field is highlighted in yellow. Review these fields before approving the bill.
+- **Low confidence (0–49):** The field is highlighted in red and flagged with a warning icon. These require your attention before the bill can move to `in_review`.
+
+You can filter the bill detail view to show only flagged fields, making it easy to focus your review on what needs attention without scrolling through the entire bill.
+
+<Tip>
+  During your first week of onboarding, review the confidence scores on every bill carefully — especially vendor name matches. If Bill Copilot is consistently matching vendors incorrectly, update the vendor's aliases in **Vendors > [Vendor] > Aliases** to improve future accuracy.
+</Tip>
+
+## Auto-fill and suggestions
+
+Beyond extraction, Bill Copilot actively suggests values for fields that require human judgment. When you initiate a return on a line item, for example, Bill Copilot suggests a return reason based on the item description and your return history with that vendor. It also suggests quantities to return and pre-fills notes with relevant context.
+
+Suggestions appear inline as light-gray placeholder text. To accept a suggestion, press **Tab** or click **Accept**. To override it, simply start typing — your input always takes precedence. Accepting or rejecting suggestions helps Bill Copilot learn your preferences over time.
+
+## Inline assistant
+
+Every bill in Invoice Edge includes an inline assistant you can invoke at any time during review. Click the **assistant icon** (the sparkle icon in the top-right of the bill detail view) to open a chat panel alongside the bill.
+
+You can ask the assistant questions in plain language, such as:
+
+- *"Why was this line item flagged?"*
+- *"What is the expected total based on the extracted line items?"*
+- *"Does this vendor have any open returns?"*
+- *"Is the due date on this bill past today?"*
+
+The assistant has full context of the current bill and your Invoice Edge account data, so its answers are specific to the bill you're looking at rather than generic. The inline assistant does not take actions on your behalf — it provides information and guidance only.
+
+## Multi-page documents
+
+Bill Copilot is designed to handle multi-page PDF invoices without any extra configuration on your part. When you upload a multi-page PDF, Bill Copilot:
+
+1. **Groups pages by invoice** — If a single PDF contains multiple invoices (common when exporting from an email archive), Bill Copilot identifies the boundaries between invoices and creates a separate bill record for each one.
+2. **Skips filler pages** — Cover pages, blank pages, terms-and-conditions pages, and marketing inserts are automatically excluded from extraction so they don't pollute your bill data.
+3. **Handles continuation pages** — Line item tables that span multiple pages are stitched together into a single contiguous list on the bill record.
+
+<Note>
+  If Bill Copilot splits a multi-invoice PDF into separate bills in a way that doesn't match your intent, you can merge bills manually from **Bills > [Bill] > Actions > Merge with another bill**.
+</Note>

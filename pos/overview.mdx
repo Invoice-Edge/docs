@@ -1,0 +1,42 @@
+---
+title: "Invoice Edge POS Overview: Registers, Kiosks, Handhelds"
+sidebarTitle: "Overview"
+description: "Invoice Edge connects to your POS system via Square integration. Manage registers, kiosks, and handheld devices from a single dashboard."
+---
+
+Invoice Edge brings your point-of-sale operations into the same platform you use for accounts payable and inventory. By connecting to Square, every transaction your staff rings up at the register flows automatically into Invoice Edge — matching bills, adjusting stock levels, and feeding your sales reports without any manual entry. You manage all of your POS hardware, from checkout registers to customer-facing kiosks to warehouse handhelds, from one central dashboard.
+
+<CardGroup cols={2}>
+  <Card title="Registers" href="/pos/registers">
+    Add and manage POS registers, monitor connection health, and configure tokens and discounts.
+  </Card>
+  <Card title="Concierge Kiosk" href="/pos/concierge-kiosk">
+    Set up the Zebra CC600 wall-mounted price-check kiosk for customer self-service.
+  </Card>
+  <Card title="Handheld Device" href="/pos/handheld-device">
+    Deploy the Datalogic Memor 12 so staff can count inventory and print labels from the floor.
+  </Card>
+  <Card title="Square Integration" href="/integrations/square">
+    Connect your Square account to enable order and payment sync with Invoice Edge.
+  </Card>
+</CardGroup>
+
+## How POS connects to Invoice Edge
+
+When a customer completes a purchase at any of your Square registers, the order and payment data are pushed into Invoice Edge automatically. Invoice Edge matches each sale against open bills, decrements inventory for every item sold, and rolls the revenue into your sales reports in real time. You never need to export a file or reconcile two systems manually — the connection is live and continuous from the moment you link your Square account.
+
+If you process a refund or void a transaction in Square, that reversal is also synced back to Invoice Edge so your inventory and financials stay accurate.
+
+## Supported devices
+
+The following hardware is supported in the Invoice Edge POS module:
+
+| Device | Audience | How it connects |
+|---|---|---|
+| POS Register | Staff-facing checkout terminal | Connected via Square integration |
+| Concierge Kiosk (Zebra CC600) | Customer-facing price checker | Wall-mounted Android kiosk, provisioned with a device token |
+| Handheld Device (Datalogic Memor 12) | Staff-facing inventory and label tool | Android handheld, provisioned with a scoped device token |
+
+<Note>
+  POS integration requires a connected Square account. Visit [Square Integration](/integrations/square) to link your account before adding registers or processing transactions.
+</Note>

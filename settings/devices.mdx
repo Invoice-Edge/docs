@@ -1,0 +1,68 @@
+---
+title: "Manage POS Devices and Hardware in Invoice Edge Settings"
+sidebarTitle: "Devices"
+description: "Register, monitor, and manage POS terminals, price-check kiosks, handhelds, and TV boards from Settings > Devices in Invoice Edge."
+---
+
+Invoice Edge supports a range of hardware devices for retail and warehouse operations — from Square-connected POS registers at the checkout counter to Concierge Kiosks for customer-facing price checks on the sales floor, and handheld devices for inventory counting. All devices are provisioned and monitored from a single place: **Settings > Devices**. You can see which devices are online, when they last reported in, and revoke access to any device immediately when hardware is decommissioned or lost.
+
+## Device types
+
+| Device | Description |
+|--------|------------|
+| **POS Register** | Square-connected checkout terminal for processing sales and returns |
+| **Concierge Kiosk** | Customer-facing price checker for product lookup on the sales floor |
+| **Memor 12 Handheld** | Inventory handheld for scanning, counting, and receiving stock in the warehouse or backroom |
+| **TV Board** | Fulfillment display showing live transfer requests and order activity on a TV screen |
+| **Customer Display** | Secondary screen attached to a POS register for customer-facing order confirmation |
+
+## Adding a device
+
+Each device type has its own provisioning flow with specific steps for pairing, token generation, and network configuration. Follow the guide for the type of device you're setting up:
+
+<CardGroup cols={3}>
+  <Card title="POS Registers" icon="cash-register" href="/pos/registers">
+    Set up and pair Square-connected checkout terminals.
+  </Card>
+  <Card title="Concierge Kiosk" icon="tablet-screen-button" href="/pos/concierge-kiosk">
+    Provision Concierge Kiosks for customer price checks on the sales floor.
+  </Card>
+  <Card title="Handheld Device" icon="barcode-scan" href="/pos/handheld-device">
+    Configure Memor 12 handhelds for inventory counting and receiving.
+  </Card>
+</CardGroup>
+
+## Monitoring device health
+
+The device list in **Settings > Devices** shows the current status of every registered device, including:
+
+- **Last heartbeat** — the timestamp of the most recent check-in from the device
+- **Status** — online or offline, based on heartbeat recency
+
+POS registers report their heartbeat automatically at regular intervals. If a register goes offline unexpectedly, it will appear as offline in the list so you can investigate or restart the hardware before it affects checkout operations. Kiosks and handhelds also report status when they are active on the network.
+
+## TV Boards
+
+TV boards display live fulfillment activity — including transfer requests and order queues — on a screen accessible at `/tv`. To pair a new TV board:
+
+<Steps>
+  <Step title="Go to Settings > Devices">
+    Navigate to **Settings > Devices** in Invoice Edge.
+  </Step>
+  <Step title="Enter the pairing code from the TV">
+    On the TV, open the Invoice Edge display app and navigate to the pairing screen. A 6-character pairing code will appear on screen. Enter this code into the **Pairing code** field in Invoice Edge, select the location for the TV, and optionally give it a name. Then click **Claim device**.
+  </Step>
+  <Step title="TV begins displaying live data">
+    Once claimed, the TV board immediately starts showing live fulfillment data and appears in your device list with its heartbeat status.
+  </Step>
+</Steps>
+
+<Note>
+  You can also pair a TV board by scanning the QR code shown on the TV pairing screen with your phone. Scanning the QR code opens Invoice Edge in your browser with the pairing code pre-filled, so you only need to confirm the location and click **Claim device**.
+</Note>
+
+## Revoking device access
+
+If a device is lost, stolen, or decommissioned, you can revoke its access token immediately. In **Settings > Devices**, click the **⋯** menu next to the device and select **Revoke Token**. The device is disconnected immediately and can no longer communicate with Invoice Edge.
+
+To put the device back into service, you'll need to go through the provisioning flow again to issue a new token. This ensures that decommissioned or compromised hardware can never reconnect using old credentials.

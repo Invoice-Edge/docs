@@ -1,0 +1,127 @@
+---
+title: "Invoice Edge API Authentication: Tokens and Bearer Auth"
+sidebarTitle: "Authentication"
+description: "Pass your Invoice Edge API token as a Bearer token in the Authorization header. Alternatively use X-API-Key. Tokens are managed in Settings > Developer."
+---
+
+Every request to the Invoice Edge API must be authenticated. Authentication is token-based — you include your API token in a request header, and Invoice Edge validates it against your account. There are two supported header formats: the standard `Authorization: Bearer` scheme and the shorthand `X-API-Key` header. Both are equally valid and accepted on all endpoints.
+
+## Bearer Token
+
+The primary authentication method is the HTTP `Authorization` header with a `Bearer` token. Include it on every request:
+
+```http
+Authorization: Bearer YOUR_TOKEN
+```
+
+Here's a complete example using curl:
+
+```bash
+curl https://api.invoiceedge.com/v1/bills \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+If the token is missing or invalid, the API returns `401 Unauthorized`. If the token lacks the permissions required for the requested operation, it returns `403 Forbidden`.
+
+## Alternative Header
+
+As a convenience, Invoice Edge also accepts the `X-API-Key` header as an alternative to `Authorization: Bearer`. This is useful for environments or tools that don't support custom `Authorization` headers:
+
+```http
+X-API-Key: YOUR_TOKEN
+```
+
+Both headers are interchangeable — use whichever fits your integration stack. You cannot use both headers simultaneously; if both are present, `Authorization` takes precedence.
+
+## Token Management
+
+You can create and revoke tokens from **Settings → Developer** in the Invoice Edge dashboard. Tokens do not expire automatically, but they can be revoked at any time — either from the dashboard or via the API.
+
+### List tokens
+
+Use `GET /v1/tokens` to retrieve all tokens associated with your account:
+
+```bash
+curl https://api.invoiceedge.com/v1/tokens \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+**Example response:**
+
+```json
+{
+  "data": [
+    {
+      "id": "tok_abc123",
+      "name": "my-automation-token",
+      "created_at": "2025-01-15T10:00:00Z"
+    }
+  ]
+}
+```
+
+<Note>
+  For security, the full token value is never returned after creation. Only the token ID and name are returned by `GET /v1/tokens`.
+</Note>
+
+### Create a token
+
+Use `POST /v1/tokens` to create a new token programmatically. Give each token a descriptive name so you can identify it later:
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/tokens \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "my-automation-token"}'
+```
+
+**Example response:**
+
+```json
+{
+  "id": "tok_abc123",
+  "name": "my-automation-token",
+  "token": "ie_live_4f8a2b19c3e74d6f9a0b1c2d3e4f5a6b",
+  "created_at": "2025-01-15T10:00:00Z"
+}
+```
+
+<Warning>
+  The `token` value is only returned once at creation time. Store it securely immediately — Invoice Edge does not display the full token value again after this response.
+</Warning>
+
+### Revoke a token
+
+Use `DELETE /v1/tokens/:id` to revoke a token by its ID. The token becomes invalid immediately:
+
+```bash
+curl -X DELETE https://api.invoiceedge.com/v1/tokens/tok_abc123 \
+  -H "Authorization: Bearer YOUR_TOKEN"
+```
+
+A successful revocation returns HTTP `204 No Content`.
+
+## Token Refresh
+
+Use `POST /v1/tokens/refresh` to extend a token's validity window. This is useful if your organization enforces periodic rotation policies without requiring a full revoke-and-reissue cycle:
+
+```bash
+curl -X POST https://api.invoiceedge.com/v1/tokens/refresh \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"token_id": "tok_abc123"}'
+```
+
+**Example response:**
+
+```json
+{
+  "id": "tok_abc123",
+  "name": "my-automation-token",
+  "refreshed_at": "2025-03-10T09:00:00Z"
+}
+```
+
+<Warning>
+  Store your API tokens securely and never commit them to source control. Anyone who obtains your token can read and modify your Invoice Edge account data. If a token is compromised, revoke it immediately from **Settings → Developer** or via `DELETE /v1/tokens/:id`.
+</Warning>

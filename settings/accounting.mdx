@@ -1,0 +1,52 @@
+---
+title: "Invoice Edge Accounting Settings: GL, Period Close, AP/AR"
+sidebarTitle: "Accounting"
+description: "Set up your general ledger, configure period close controls, and connect accounting integrations in Invoice Edge for accurate AP and AR reporting."
+---
+
+Invoice Edge is built around a ledger-first accounting engine, which means every financial event — a bill approval, a payment, a Ramp settlement — posts a corresponding journal entry automatically. The accounting settings in Invoice Edge let you control how those entries are categorized, when periods are locked, and how your fiscal year aligns with your reporting calendar. Getting these settings right ensures that your AP and AR reports reflect your business accurately from day one.
+
+## General ledger
+
+Invoice Edge maintains a full general ledger that records all posted entries across AP, AR, inventory adjustments, and payment transactions. To view the ledger, go to **Accounting > General Ledger**. Entries are listed chronologically and filterable by date range, account, and source document.
+
+Each journal entry links back to its source — a bill, a payment, a bank transaction match — so you can trace any posted amount back to the original record without leaving the ledger view.
+
+## Period close
+
+Closing an accounting period locks the books for that period, preventing further edits to bills and journal entries dated within it. This protects your historical records after you've reconciled and reported on a period.
+
+To close a period, go to **Accounting > Period Close**, select the period you want to close, review the summary of open items, and confirm the close. Any bills or entries that haven't been finalized will be flagged for your attention before the close is confirmed.
+
+Once a period is closed, only an Owner or Admin can reopen it.
+
+## AP and AR dashboards
+
+For a high-level view of your financial position, go to the **Accounting** section, which provides the AP/AR dashboard. Here you'll find:
+
+- **Amounts owed** — outstanding vendor bills by due date
+- **Amounts due** — outstanding receivables from customers
+- **Aging buckets** — AP and AR balances segmented by how overdue they are (current, 1–30 days, 31–60 days, 61–90 days, 90+ days)
+
+Use the aging buckets to prioritize payments and follow up on overdue receivables before they become a cash flow issue.
+
+## Configuring accounting settings
+
+<Steps>
+  <Step title="Go to Settings > Accounting">
+    Open Invoice Edge and navigate to **Settings > Accounting** from the sidebar.
+  </Step>
+  <Step title="Set your fiscal year start month">
+    Select the month your fiscal year begins. This determines how Invoice Edge groups periods in reports and period close workflows.
+  </Step>
+  <Step title="Configure default GL account mappings">
+    Map expense categories, vendor types, and payment methods to the appropriate GL accounts. These mappings are applied automatically when bills and payments are posted.
+  </Step>
+  <Step title="Save">
+    Click **Save Changes**. Your accounting configuration takes effect immediately for all new transactions.
+  </Step>
+</Steps>
+
+<Note>
+  If you use the Ramp or Plaid integrations, those integrations post journal entries automatically — Ramp when a bill is marked paid, and Plaid when a bank transaction is matched to a bill or payment. No manual journal entries are needed for those transactions.
+</Note>

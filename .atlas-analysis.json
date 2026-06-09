@@ -1,0 +1,151 @@
+{
+  "projectType": "saas",
+  "projectName": "Invoice Edge",
+  "projectDescription": "Invoice Edge is an all-in-one accounts payable, inventory, and point-of-sale platform for retailers — covering bill processing, vendor management, purchasing, inventory counts, and integrations with Square, Ramp, and Plaid.",
+  "theme": "almond",
+  "primaryColor": "#040404",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Bills & AP",
+            "pages": [
+              "bills/overview",
+              "bills/uploading-bills",
+              "bills/bill-copilot",
+              "bills/approvals-payments",
+              "bills/returns-credits"
+            ]
+          },
+          {
+            "group": "Vendors",
+            "pages": [
+              "vendors/overview",
+              "vendors/vendor-catalog",
+              "vendors/purchase-orders",
+              "vendors/vendor-portal"
+            ]
+          },
+          {
+            "group": "Inventory",
+            "pages": [
+              "inventory/overview",
+              "inventory/counting",
+              "inventory/transfers",
+              "inventory/field-tasks",
+              "inventory/label-printing"
+            ]
+          },
+          {
+            "group": "Point of Sale",
+            "pages": [
+              "pos/overview",
+              "pos/registers",
+              "pos/concierge-kiosk",
+              "pos/handheld-device"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "integrations/square",
+              "integrations/ramp",
+              "integrations/plaid",
+              "integrations/google-drive"
+            ]
+          },
+          {
+            "group": "Settings & Admin",
+            "pages": [
+              "settings/company",
+              "settings/team-permissions",
+              "settings/accounting",
+              "settings/devices"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication",
+              "api-reference/errors"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/bills",
+              "api-reference/vendors",
+              "api-reference/inventory",
+              "api-reference/purchase-orders",
+              "api-reference/orders",
+              "api-reference/customers",
+              "api-reference/webhooks"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI-powered bill parsing and Bill Copilot assistant for accounts payable automation",
+    "Vendor management with catalog sync, purchase orders, and returns tracking",
+    "Inventory counting with bin management, shelf locations, and lot tracking",
+    "Point-of-sale integration with Square (orders, catalog, payments)",
+    "Ramp bill payment integration for automated AP workflows",
+    "Plaid bank feed and reconciliation for accounting",
+    "Google Drive invoice import with automatic processing",
+    "Field task management with gamification for inventory staff",
+    "Zebra CC600 concierge kiosk for customer price checking",
+    "Datalogic Memor 12 handheld for staff inventory and label printing",
+    "Progressive Web App (PWA) with offline support",
+    "Role-based access control (RBAC) with granular permissions",
+    "Real-time collaboration via WebSockets",
+    "Global search powered by Typesense",
+    "PDF editing and annotation for uploaded documents"
+  ],
+  "publicApiSurface": [
+    "POST /v1/ocr/ — OCR document processing",
+    "GET/POST/DELETE /v1/tokens/ — API token management",
+    "GET /v1/bills — List bills",
+    "POST /v1/bills — Create / upload bill",
+    "GET /v1/bills/:id — Get bill details",
+    "PATCH /v1/bills/:id — Update bill",
+    "DELETE /v1/bills/:id — Delete bill",
+    "GET /v1/vendors — List vendors",
+    "POST /v1/vendors — Create vendor",
+    "GET /v1/vendors/:id — Get vendor",
+    "PATCH /v1/vendors/:id — Update vendor",
+    "GET /v1/inventory — List inventory",
+    "POST /v1/inventory/transfers — Create stock transfer",
+    "POST /v1/inventory/count-sessions — Submit count session",
+    "GET /v1/orders — List orders",
+    "GET /v1/customers — List customers",
+    "GET /v1/reports/dashboard — Dashboard summary metrics",
+    "GET /v1/reports/sales — Sales analytics",
+    "POST /v1/webhooks/square — Square webhook receiver",
+    "POST /v1/ramp/webhooks — Ramp webhook receiver",
+    "GET /v1/integrations/square/auth — Square OAuth flow",
+    "POST /v1/integrations/google-drive/callback — Google Drive OAuth callback",
+    "POST /v1/pos/concierge/price-check — Kiosk price lookup",
+    "POST /v1/pos/auth/exchange — POS device token exchange",
+    "POST /v1/pos/auth/pin — POS PIN authentication"
+  ]
+}

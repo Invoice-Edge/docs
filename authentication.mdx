@@ -1,0 +1,127 @@
+---
+title: "Invoice Edge API Authentication: Bearer Token Guide"
+sidebarTitle: "Authentication"
+description: "Invoice Edge API uses Bearer tokens for authentication. Learn how to create API tokens, pass them in requests, and handle auth errors."
+---
+
+Every request you make to the Invoice Edge API must include a valid Bearer token. Tokens are tied to your account, carry the same permissions as your user role, and can be created or revoked at any time from the dashboard. By default, tokens do not expire — but you can optionally set an expiry when creating a token via the API.
+
+## Creating an API Token
+
+<Steps>
+  <Step title="Open Developer Settings">
+    In the Invoice Edge dashboard, go to **Settings > Developer**. This page shows the API token currently associated with your account.
+  </Step>
+  <Step title="Create a new token">
+    Click **New Token**. A dialog will appear asking you to give the token a descriptive name — for example, `Production Server` or `Data Import Script`. A clear name makes it easier to identify which token belongs to which system when you need to rotate or revoke access later.
+  </Step>
+  <Step title="Name and confirm">
+    Type a name for the token and click **Create**. Invoice Edge will generate a new token and display it on screen.
+  </Step>
+  <Step title="Copy your token">
+    Copy the token value immediately and store it somewhere secure, such as a password manager or secrets vault. **Invoice Edge will not show you the full token value again** after you close this dialog. If you lose it, you'll need to delete the token and create a new one.
+  </Step>
+</Steps>
+
+<Warning>
+  Your API token grants full access to your Invoice Edge account data, including bills, vendors, inventory, and payment details. Never commit a token to source control, log it to a file, or share it in plaintext. If a token is compromised, revoke it immediately from **Settings > Developer**.
+</Warning>
+
+## Using Your Token
+
+Include your token in the `Authorization` header of every API request using the `Bearer` scheme:
+
+```
+Authorization: Bearer <your-token>
+```
+
+<CodeGroup>
+  ```bash title="cURL"
+  curl https://api.invoiceedge.com/v1/bills \
+    -H "Authorization: Bearer <your-token>"
+  ```
+
+  ```js title="JavaScript (fetch)"
+  const res = await fetch('https://api.invoiceedge.com/v1/bills', {
+    headers: { 'Authorization': 'Bearer YOUR_TOKEN' }
+  });
+  const data = await res.json();
+  ```
+</CodeGroup>
+
+If you prefer, you can pass your token via the `X-API-Key` header instead — both are accepted and behave identically:
+
+```
+X-API-Key: <your-token>
+```
+
+<CodeGroup>
+  ```bash title="cURL (X-API-Key)"
+  curl https://api.invoiceedge.com/v1/bills \
+    -H "X-API-Key: <your-token>"
+  ```
+
+  ```js title="JavaScript (X-API-Key)"
+  const res = await fetch('https://api.invoiceedge.com/v1/bills', {
+    headers: { 'X-API-Key': 'YOUR_TOKEN' }
+  });
+  const data = await res.json();
+  ```
+</CodeGroup>
+
+## Token Management
+
+You can manage your API token from the **Settings > Developer** page in the dashboard, or programmatically via the token management API. Each Invoice Edge account holds one active API token at a time.
+
+The dashboard shows the token name, the date it was created, and the date it was last used — so you can quickly spot stale tokens that are no longer in use.
+
+### Token API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `POST` | `/v1/tokens` | Create a new API token for your account. Returns the plaintext token — store it immediately. |
+| `GET` | `/v1/tokens` | Retrieve your current token's metadata (name, creation date, last used date). The plaintext token value is never returned. |
+| `DELETE` | `/v1/tokens` | Revoke and permanently delete your current token. |
+| `POST` | `/v1/tokens/refresh` | Rotate your token — atomically replaces the existing token with a new one and returns the new plaintext value. |
+
+**Create a token:**
+
+```bash title="cURL"
+curl -X POST https://api.invoiceedge.com/v1/tokens \
+  -H "Authorization: Bearer <your-session-token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Production Server" }'
+```
+
+**Rotate (refresh) a token:**
+
+```bash title="cURL"
+curl -X POST https://api.invoiceedge.com/v1/tokens/refresh \
+  -H "Authorization: Bearer <your-session-token>" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Production Server – rotated" }'
+```
+
+**Revoke a token:**
+
+```bash title="cURL"
+curl -X DELETE https://api.invoiceedge.com/v1/tokens \
+  -H "Authorization: Bearer <your-session-token>"
+```
+
+To revoke a token from the dashboard, click **Delete** next to it. Revocation takes effect immediately — any in-flight or subsequent requests using that token will return a `401 Unauthorized` response. There is no grace period, so make sure you've replaced the token in all of your systems before deleting it.
+
+Tokens do not expire automatically unless you specified a `ttlSeconds` value when creating the token. Either way, you should rotate tokens regularly as a security best practice: create a new one via **Refresh**, update your systems to use it, then confirm everything is working.
+
+## Authentication Errors
+
+If your request is missing a token or the token is invalid, the API will respond with one of the following errors:
+
+| HTTP Status | Error Code | Meaning |
+|---|---|---|
+| `401 Unauthorized` | `UNAUTHORIZED` | The request is missing an `Authorization` or `X-API-Key` header, or the token provided does not exist or has been revoked. |
+| `403 Forbidden` | `FORBIDDEN` | The token is valid and recognized, but your account role does not have permission to perform this specific action. |
+
+<Tip>
+  If you receive a `403 Forbidden` response, your token is working correctly — the issue is with your user's permissions. Ask your workspace administrator to review your role in **Settings > Team** and grant the access you need.
+</Tip>

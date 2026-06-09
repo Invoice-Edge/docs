@@ -1,0 +1,75 @@
+---
+title: "Use the Datalogic Memor 12 Handheld with Invoice Edge"
+sidebarTitle: "Handheld Device"
+description: "The Datalogic Memor 12 handheld app lets staff scan items, count inventory, print labels, and edit product data on the store or warehouse floor."
+---
+
+The Invoice Edge handheld app turns the Datalogic Memor 12 into a full inventory workstation that your staff can carry anywhere in your store or warehouse. Instead of walking to a back-office terminal to look up a product, adjust a count, or reprint a label, your team can do all of that from the aisle or the stockroom in real time. The handheld communicates directly with Invoice Edge over your WiFi network, so every count, price change, and label print is recorded in the same system your buyers and managers are already using.
+
+## What staff can do on the handheld
+
+The handheld app gives your team a fast, scan-driven workflow for the most common inventory tasks:
+
+- **Scan or enter item identifiers** — scan a barcode with the built-in scanner or type a product name or SKU to pull up an item
+- **View product details** — see current price, on-hand quantity, unit of measure, category, and supplier information
+- **Print barcode and shelf labels** — send a ZPL label directly to your Zebra-compatible printer from the product detail screen
+- **Conduct shelf and back-stock counts** — start a count session, scan items, and submit the results to Invoice Edge without leaving the floor
+- **Edit prices, SKUs, barcodes, and categories** — make product data corrections on the spot and save them to Invoice Edge immediately
+- **Sync inventory activity** — all actions taken on the handheld are synced to Invoice Edge automatically as soon as they are completed
+
+## Hardware requirements
+
+The Invoice Edge handheld app runs on the **Datalogic Memor 12** running **Android 13**. The device must have an active **WiFi connection** to your network, with line-of-sight or reliable coverage throughout the areas where your staff will be working.
+
+No additional configuration of the Memor 12's hardware is required beyond a standard WiFi setup — the built-in scanner, touchscreen, and network stack are all the app needs.
+
+## Provisioning the device
+
+Each handheld must be provisioned by an admin before staff can use it. Provisioning registers the device with Invoice Edge and scopes its access to the correct store location.
+
+<Steps>
+  <Step title="Get the Memor 12 APK">
+    Contact Invoice Edge support to receive the Memor 12 APK.
+  </Step>
+  <Step title="Install the APK on the device">
+    Sideload or deploy the APK onto the Datalogic Memor 12 using your preferred Android enterprise management tool.
+  </Step>
+  <Step title="Admin signs in and selects a location">
+    Open the Invoice Edge handheld app and sign in with Invoice Edge admin credentials. Select the store location this device will be assigned to. Location determines which inventory records and printers are available to staff on this device.
+  </Step>
+  <Step title="Device token is issued">
+    The app calls `POST /v1/pos/auth/exchange` to exchange the admin session for a scoped device token tied to the selected location. This token is stored securely on the device and used for all subsequent API calls.
+  </Step>
+  <Step title="Admin is signed out locally">
+    After the device token is issued, the admin session is cleared from the device. From this point on, staff access the app using a **4-digit PIN** — no Invoice Edge password is stored or needed on the device. Each PIN is verified against `POST /v1/pos/auth/pin`.
+  </Step>
+</Steps>
+
+## Daily use
+
+Once a device is provisioned, the daily workflow for your staff is straightforward:
+
+<Steps>
+  <Step title="Enter a 4-digit PIN">
+    When a staff member picks up the handheld, they enter their personal 4-digit PIN to unlock the app. PINs are set up by an admin and are unique per staff member.
+  </Step>
+  <Step title="Find a product">
+    Scan a product barcode with the Memor 12's integrated scanner, or type a product name or SKU into the search bar.
+  </Step>
+  <Step title="Select a quick action">
+    From the product detail screen, choose what you need to do: start a **count**, print a **label**, or **edit** product data.
+  </Step>
+  <Step title="Changes sync automatically">
+    When you save a count, complete a label print, or submit an edit, the action syncs to Invoice Edge immediately over WiFi. An active WiFi connection is required to complete each action.
+  </Step>
+</Steps>
+
+## Label printing
+
+The handheld sends label jobs as **ZPL** (Zebra Programming Language) directly to any Zebra-compatible network printer over **TCP port 9100**. To configure a printer:
+
+1. Go to **Settings > Inventory** in Invoice Edge.
+2. Add the printer's **IP address** and confirm the port is set to **9100**.
+3. Assign the printer to the correct location.
+
+Once configured, the printer appears as an option when your staff select a label action on the handheld. You can add multiple printers — for example, one at the front end and one in the stockroom — and staff select the nearest one at print time.

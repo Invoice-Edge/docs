@@ -1,0 +1,81 @@
+---
+title: "How to Run Inventory Count Sessions in Invoice Edge"
+sidebarTitle: "Counting"
+description: "Conduct inventory counts by location or bin in Invoice Edge. Submit counts for approval and review variance reports to catch discrepancies."
+---
+
+Inventory count sessions give your team a structured, auditable way to verify physical stock against system quantities. Instead of a chaotic one-day warehouse shutdown, Invoice Edge lets you run targeted counts by location or bin at any cadence — daily cycle counts, weekly spot checks, or full annual audits. Every count moves through a clear workflow from draft to approval, and the built-in variance report highlights exactly where your physical stock diverges from the system so you can investigate and adjust with confidence.
+
+## Starting a count session
+
+<Steps>
+  <Step title="Open Inventory Count">
+    Go to **Inventory Count** in the main navigation. You'll see a list of all past and in-progress count sessions.
+  </Step>
+  <Step title="Create a new session">
+    Click **New Count Session**. Give the session a descriptive name — for example, *Backroom – Week 22* or *Aisle 3 Cycle Count*.
+  </Step>
+  <Step title="Select location and bin">
+    Choose the **location** you're counting. Optionally narrow the session to a specific **bin** within that location (for example, *Shelf A* or *Receiving*). Scoping to a bin makes large locations much more manageable.
+  </Step>
+  <Step title="Count items and enter quantities">
+    Work through the items in the session list and enter the physical quantity you count for each. You can count in any order — the session saves your progress automatically as you go.
+  </Step>
+  <Step title="Submit for approval">
+    When all lines are filled in, click **Submit for Approval**. The session status moves from **Draft** to **Submitted**, and approvers are notified to review the variance report.
+  </Step>
+</Steps>
+
+<Tip>
+  For large locations, break the count into multiple sessions scoped to individual bins. This lets different team members count different areas in parallel and keeps each session focused and fast to review.
+</Tip>
+
+## Mobile counting
+
+You can count inventory from any smartphone or tablet — no app installation required. Open a browser and navigate to:
+
+```
+/mobile/inventory-count
+```
+
+The mobile interface shows your assigned count sessions and lets you work through items one at a time. Use your device's camera or a paired Bluetooth scanner to **scan barcodes** and pull up items instantly — no manual searching through long product lists.
+
+The mobile count interface syncs with the desktop in real time, so a supervisor can monitor progress on the dashboard while staff work the floor.
+
+## Count session workflow
+
+Every count session passes through three statuses:
+
+| Status | Who acts | What happens |
+|---|---|---|
+| **Draft** | Count staff | Items are being counted and quantities entered. The session can be edited freely. |
+| **Submitted** | Approver | Counting is complete. The approver receives a variance report comparing counted quantities against system quantities. |
+| **Approved** | Approver | Variances are reviewed and accepted or rejected. Approved adjustments are posted to inventory. |
+
+Once a session is **Approved**, the system quantity for each line is updated to reflect the approved counted quantity. Rejected lines retain the existing system quantity and can be recounted in a new session.
+
+## Variance review
+
+When you approve a count session, Invoice Edge presents a **variance report** that groups count lines by area — shelf sections, backroom bins, and receiving areas are listed separately so you can review each zone in context.
+
+Lines are sorted by variance magnitude so the biggest discrepancies appear first. Items where the counted quantity differs significantly from the system quantity are automatically **flagged with integrity warnings**, prompting you to double-check the count before approving the adjustment.
+
+For each line you can:
+
+- **Approve the adjustment** — accept the counted quantity as accurate and update the system.
+- **Reject the adjustment** — leave the system quantity unchanged and flag the line for recount.
+- **Add a note** — record a reason for the variance (damaged goods, miscounted, found in wrong bin, etc.) for your audit trail.
+
+You can approve or reject lines individually, which is useful when most of a session is clean but a handful of lines need a second look.
+
+## Daily count worksheets
+
+For high-velocity items that need frequent verification, Invoice Edge supports **daily count worksheets** — pre-configured count templates that automatically generate a new count session for your staff each day.
+
+To set up a daily worksheet:
+
+1. Go to **Inventory Count** and click **Worksheets**.
+2. Click **New Worksheet** and select the products or bins you want counted daily.
+3. Save the worksheet. A new count session scoped to those items will appear in your team's queue every morning.
+
+Daily worksheets are ideal for perishables, bestsellers, or any product category where shrink or miscounts are a known risk. Staff see the worksheet as a regular count session and complete it the same way as any other count.
